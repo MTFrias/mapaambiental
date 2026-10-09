@@ -84,16 +84,47 @@
             <h2 class="content-title">Explorar por tipo de projeto</h2>
             <p class="process-intro">As consultas já encerradas permanecem disponíveis, com os mapas, documentos e datas de cada processo.</p>
             <div class="category-list" role="group" aria-label="Filtrar projetos por tipo">
-                <button class="category-filter is-active" type="button" data-filter="todos" aria-pressed="true">Todos <span>9</span></button>
-                <button class="category-filter" type="button" data-filter="eolica" aria-pressed="false">Eólica <span>4</span></button>
-                <button class="category-filter" type="button" data-filter="solar" aria-pressed="false">Solar <span>2</span></button>
+                <button class="category-filter is-active" type="button" data-filter="todos" aria-pressed="true">Todos <span>12</span></button>
+                <button class="category-filter" type="button" data-filter="eolica" aria-pressed="false">Eólica <span>5</span></button>
+                <button class="category-filter" type="button" data-filter="solar" aria-pressed="false">Solar <span>3</span></button>
                 <button class="category-filter" type="button" data-filter="hibrido" aria-pressed="false">Híbridos <span>1</span></button>
                 <button class="category-filter" type="button" data-filter="armazenamento" aria-pressed="false">Armazenamento <span>1</span></button>
                 <button class="category-filter" type="button" data-filter="industria" aria-pressed="false">Indústria extrativa <span>1</span></button>
+                <button class="category-filter" type="button" data-filter="hidricos" aria-pressed="false">Recursos hídricos <span>1</span></button>
             </div>
-            <p class="filter-result" id="filterResult" aria-live="polite">A mostrar todos os 9 projetos.</p>
+            <p class="filter-result" id="filterResult" aria-live="polite">A mostrar todos os 12 projetos.</p>
         </div>
         <div class="grid">
+            <a href="projeto-sophia.html" data-category="solar" aria-label="Consultar a Central Solar Fotovoltaica de Sophia">
+                <article class="process-card">
+                    <div class="pcb-top">
+                        <div class="project-meta"><span class="type">Energia solar + BESS</span><span class="phase">AIA · projeto reformulado</span></div>
+                        <span class="date-badge consultation-open">Consulta até 21/10/2026</span>
+                    </div>
+                    <h4 class="process-title">Central Solar Fotovoltaica de Sophia</h4>
+                    <p>573 MWp e cerca de 250 ha de painéis nos concelhos de Idanha-a-Nova e Penamacor, com ligação de 400 kV à Subestação do Fundão. Promotor: Coloursflow.</p>
+                </article>
+            </a>
+            <a href="projeto-vigia.html" data-category="eolica" aria-label="Consultar o Sobreequipamento do Parque Eólico de Vigia">
+                <article class="process-card">
+                    <div class="pcb-top">
+                        <div class="project-meta"><span class="type">Energia eólica</span><span class="phase">AIA · sobreequipamento</span></div>
+                        <span class="date-badge consultation-open">Consulta até 16/11/2026</span>
+                    </div>
+                    <h4 class="process-title">Sobreequipamento do Parque Eólico de Vigia</h4>
+                    <p>Dois novos aerogeradores de 6 MW em Várzea da Serra, Tarouca. A potência total aumenta de 28,8 para 40,8 MW. Promotor: Eólica da Linha.</p>
+                </article>
+            </a>
+            <a href="projeto-foupana.html" data-category="hidricos" aria-label="Consultar a Barragem da Foupana">
+                <article class="process-card">
+                    <div class="pcb-top">
+                        <div class="project-meta"><span class="type">Recursos hídricos</span><span class="phase">AIA · estudo prévio</span></div>
+                        <span class="date-badge consultation-open">Consulta até 16/10/2026</span>
+                    </div>
+                    <h4 class="process-title">Barragem da Foupana</h4>
+                    <p>Duas alternativas entre Alcoutim e Castro Marim, com albufeiras de 491 a 609 ha e ligação ao sistema Odeleite-Beliche. Promotor: ABPRSA.</p>
+                </article>
+            </a>
             <a href="projeto-bigbatt.html" data-category="armazenamento" aria-label="Consultar o Projeto BigBATT">
                 <article class="process-card">
                     <div class="pcb-top">
@@ -243,7 +274,8 @@
             solar: 'energia solar',
             hibrido: 'projetos híbridos',
             armazenamento: 'armazenamento de energia',
-            industria: 'indústria extrativa'
+            industria: 'indústria extrativa',
+            hidricos: 'recursos hídricos'
         };
         const filters = document.querySelectorAll('.category-filter');
         const projectLinks = document.querySelectorAll('#Process .grid > a[data-category]');

@@ -415,6 +415,17 @@ a:hover {
     color: #65391f;
 }
 
+.grid > a[data-category="hidricos"] .type {
+    border-color: #28708a;
+    background: #dbeef4;
+    color: #17495d;
+}
+
+.consultation-open {
+    color: #1f6a39;
+    font-weight: 700;
+}
+
 .date-badge {
     flex-shrink: 0;
     white-space: nowrap;
@@ -818,6 +829,65 @@ body.resizing #map {
     color: var(--forest);
 }
 
+.impact-list {
+    display: grid;
+    gap: .55rem;
+    margin-top: .7rem;
+    padding: 0;
+    list-style: none;
+}
+
+.impact-list li {
+    padding: .65rem .7rem;
+    border-left: 3px solid var(--rust);
+    background: #f3e8df;
+    color: var(--ink);
+    font-size: .76rem;
+    line-height: 1.45;
+}
+
+.source-links {
+    display: grid;
+    gap: .45rem;
+    margin-top: .65rem;
+}
+
+.source-links a {
+    color: var(--forest);
+    font-size: .76rem;
+    font-weight: 650;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+}
+
+.map-accuracy-note {
+    padding: .7rem;
+    border: 1px solid var(--stamp);
+    background: #f6eadc;
+    color: #5c3417;
+    font-size: .73rem;
+    line-height: 1.5;
+}
+
+.map-popup strong {
+    display: block;
+    margin-bottom: .25rem;
+    font-size: .95rem;
+}
+
+.map-popup p {
+    margin: 0;
+    line-height: 1.45;
+}
+
+.map-popup-note {
+    margin-top: .5rem;
+    padding-top: .5rem;
+    border-top: 1px solid var(--paper-deep);
+    color: var(--ink-soft);
+    font-size: .75rem;
+}
+
 .project-card {
     background: var(--paper);
     border: 1px solid var(--paper-deep);
@@ -935,6 +1005,7 @@ body.resizing #map {
 .fact {
     display: flex;
     justify-content: space-between;
+    gap: .75rem;
     padding: 0.5rem 0;
     border-bottom: 1px solid var(--paper-deep);
     font-size: 0.8rem;
@@ -942,12 +1013,15 @@ body.resizing #map {
 
 .fact .k {
     color: var(--ink);
+    flex: 1 1 46%;
 }
 
 .fact .v {
     font-family: var(--ff-headings);
     font-weight: 500;
     text-align: right;
+    flex: 1 1 54%;
+    overflow-wrap: anywhere;
 }
 
 .flag {

@@ -96,6 +96,30 @@ Mapa nacional da proposta de Programa Setorial das ZAER para Portugal Continenta
 - Explicação dos critérios técnicos e ambientais usados na seleção das áreas.
 - Nota de fiabilidade sobre a georreferenciação das imagens oficiais e as limitações da sua utilização.
 
+### Central Solar Fotovoltaica de Sophia
+
+Projeto solar reformulado nos concelhos de Idanha-a-Nova e Penamacor, com ligação à Subestação do Fundão.
+
+- 573 MWp e cerca de 250 hectares ocupados por painéis.
+- Sistema de armazenamento em baterias e uma linha de muito alta tensão de 400 kV.
+- Representação territorial indicativa, ficha técnica e síntese dos principais impactes identificados no processo AIA 3800.
+
+### Sobreequipamento do Parque Eólico de Vigia
+
+Instalação de dois novos aerogeradores no parque existente, em Várzea da Serra, Tarouca.
+
+- Dois aerogeradores de 6 MW e aumento da potência total para 40,8 MW.
+- Reutilização de infraestruturas existentes, incluindo subestação e ligação de 60 kV.
+- Mapa indicativo e síntese dos impactes sobre habitats, aves, morcegos, paisagem, ruído e fase de obra.
+
+### Barragem da Foupana
+
+Estudo prévio de uma nova barragem entre Alcoutim e Castro Marim para reforço do sistema Odeleite-Beliche.
+
+- Comparação das alternativas Eixo 2 e Eixo 3.
+- Albufeiras previstas entre 491 e 609 hectares e capacidades entre 99 e 124 hm³.
+- Síntese dos impactes na ribeira, biodiversidade, vegetação, património e propriedades afetadas.
+
 ## Fontes e critérios
 
 Os dados são extraídos de documentação pública, incluindo Estudos de Impacte Ambiental, Propostas de Definição do Âmbito, relatórios temáticos e elementos disponibilizados pelas entidades responsáveis pelos processos. Cada mapa identifica as fontes concretas usadas na respetiva análise.
