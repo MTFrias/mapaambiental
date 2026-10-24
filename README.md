@@ -49,9 +49,13 @@ Projeto eólico em Santiago do Cacém destinado ao autoconsumo industrial do Dat
 
 Proposta solar entre Trancoso e Penedono, em hibridização com a Central Hidroelétrica de Foz Tua. Prevê 142 MWp de potência e uma produção média anual estimada de 279 GWh.
 
-- Área de estudo da central com aproximadamente 632 hectares.
-- Zonas previstas para painéis e inversores.
+- Área de estudo: aproximadamente 723 ha na PDA e 632,21 ha no SIG oficial; divergência explicitada.
+- Geometria oficial completa, sem simplificação; não representa a implantação dos painéis.
 - Alternativas de corredor para a linha elétrica de 400 kV até à Subestação de Armamar.
+
+### Aproveitamento Hidroagrícola da Boavista
+
+Ficha documental do estudo prévio de regadio em Caria, Moimenta da Beira, com 182 ha efetivamente regados previstos. Inclui fontes municipais e o concurso para projeto de execução e EIA. Sem geometria ou consulta pública verificada; não são desenhados pontos ou limites aproximados.
 
 ### Central Solar Fotovoltaica de Cereiro
 

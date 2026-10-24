@@ -31,12 +31,15 @@
                 <div id="dragHandle">Ver processos e camadas do mapa</div>
 
                 <div class="sb-section mode-section">
+                    <h6 class="mode-title">Onde poderão ficar os painéis?</h6>
+                    <p class="mode-note">O contorno amarelo delimita a área de estudo da central solar, entre Trancoso e Penedono. Não é a área ocupada por painéis. A PDA prevê cerca de 64 ha de painéis e inversores, mas os documentos consultados não apresentam a sua localização dentro deste contorno.</p>
+                    <p class="mode-note">Os corredores que passam por Moimenta da Beira destinam-se à ligação elétrica, não à instalação dos painéis.</p>
+                    <div class="source-links"><button type="button" onclick="toggleSolarExample(true)">Ver exemplo ilustrativo de painéis</button><button type="button" onclick="focusSolarArea()">Ver área da central solar</button><button type="button" onclick="focusAllPenedo()">Ver central e corredores</button><a href="https://siaia.apambiente.pt/AIADOC/DA277/desenho_12026723115146.pdf">Planta oficial de enquadramento</a><a href="https://siaia.apambiente.pt/AIADOC/DA277/desenho_32026723115530.pdf">Condicionamentos da central solar</a></div>
+                </div>
+
+                <div class="sb-section mode-section">
                     <h6 class="mode-title">Fase do processo</h6>
-                    <div class="mode-note" id="modeNote">Proposta de Definição do Âmbito (PDA), a fase preliminar e
-                        obrigatória do procedimento de Avaliação de Impacte Ambiental (AIA), anterior ao Estudo de
-                        Impacte Ambiental (EIA). A consulta pública em participa.pt só acontece numa fase posterior,
-                        já com o EIA.
-                    </div>
+                    <div class="mode-note" id="modeNote">Proposta de Definição do Âmbito (PDA), anterior ao EIA. Consulta pública de 24/07/2026 a 13/08/2026; estado «Em análise» no <a href="https://participa.pt/pt/consulta/central-solar-fotovoltaica-de-penedo-hibridizacao-da-central-hidroeletrica-de-foz-tua">Participa</a>, verificado em 25/10/2026. A decisão sobre a PDA define o âmbito do EIA e não aprova o projeto.</div>
                     <div class="sidebar-key" aria-label="Como interpretar os dados no mapa">
                         <div class="sidebar-key-title">Como interpretar:</div>
                         <div class="sidebar-key-row">
@@ -47,7 +50,7 @@
                         <div class="sidebar-key-row">
                             <i class="data-key-dot predicted"></i>
                             <span>Corredores A e B: alternativas em estudo para a linha elétrica até à Subestação de
-                                Armamar. O corredor "400 kV" mostra o traçado de referência considerado.</span>
+                                Armamar. A área alargada do EGCA enquadra a análise preliminar; não é uma terceira alternativa de traçado.</span>
                         </div>
                     </div>
                 </div>
@@ -62,8 +65,8 @@
                     <div class="fact"><span class="k">Freguesias</span><span class="v">Guilheiro (Trancoso) · Beselga
                             e União de Freguesias de Antas e Ourozinho (Penedono)</span></div>
                     <div class="fact"><span class="k">Ligação elétrica (concelhos)</span><span class="v">Trancoso,
-                            Sernancelhe, Penedono, Moimenta da Beira, Armamar</span></div>
-                    <div class="fact"><span class="k">Área de estudo (Central)</span><span class="v">≈ 632 ha</span>
+                            Sernancelhe, Penedono, Moimenta da Beira, Tabuaço, Armamar</span></div>
+                    <div class="fact"><span class="k">Área de estudo (PDA)</span><span class="v">≈ 723 ha</span>
                     </div>
                     <div class="fact"><span class="k">Área de painéis e inversores</span><span class="v">≈ 64
                             ha</span></div>
@@ -89,11 +92,20 @@
                 </div>
 
                 <div class="sb-section">
+                    <h6 class="dark-title">Fontes e precisão cartográfica</h6>
+                    <p class="mode-note">A PDA refere cerca de 723 ha, mas o polígono SIG disponibilizado mede cerca de 632,21 ha em PT-TM06. Esta divergência não está esclarecida nas fontes consultadas. O mapa reproduz o SIG completo, sem simplificação; não representa a implantação final de painéis.</p>
+                    <p class="lg-note">O relatório identifica o promotor como Solar de Antas, Unipessoal Lda.; a ficha do Participa usa «Solar das Antas».</p>
+                    <div class="source-links"><a href="https://participa.pt/pt/consulta/central-solar-fotovoltaica-de-penedo-hibridizacao-da-central-hidroeletrica-de-foz-tua">Ficha da consulta e documentos</a><a href="https://siaia.apambiente.pt/AIADOC/DA277/t08825_01_v3-low2026720111834.pdf">PDA — julho de 2026 (pp. 1–6, 14–15 e 48)</a><a href="https://participa.pt/contents/consultationdocument/csf_penedo_informacao_sig2026720125241.zip">Shapefiles oficiais</a><a href="assets/data/penedo.geojson">Descarregar GeoJSON convertido</a></div>
+                </div>
+
+                <div class="sb-section">
                     <h6 class="dark-title">Camadas do mapa</h6>
+                    <div class="layer-row"><input type="checkbox" id="ly-example" onchange="toggleSolarExample(this.checked)"><label for="ly-example">Exemplo visual de painéis — localização fictícia</label></div>
+                    <p class="lg-note">Camada ilustrativa opcional, sem escala e sem valor de implantação. Ativa para ampliar e selecionar os símbolos.</p>
                     <div class="layer-row">
                         <input type="checkbox" id="ly-area" checked onchange="toggleLayer('area', this.checked)">
                         <span class="swatch" style="background:#D9A441"></span>
-                        <label for="ly-area">Área de estudo da Central Solar (≈ 632 ha)</label>
+                        <label for="ly-area">Área de estudo — SIG oficial (≈ 632,21 ha)</label>
                     </div>
                     <div class="layer-row">
                         <input type="checkbox" id="ly-corridorA" checked
@@ -111,7 +123,7 @@
                         <input type="checkbox" id="ly-line400" checked
                             onchange="toggleLayer('line400', this.checked)">
                         <span class="swatch" style="background:#C4432A"></span>
-                        <label for="ly-line400">Corredor de referência da linha (400 kV)</label>
+                        <label for="ly-line400">Área alargada do EGCA (400 kV)</label>
                     </div>
                 </div>
 
@@ -137,9 +149,10 @@
 
             <div id="mapWrap">
                 <div id="map"></div>
+                <div id="solarExampleNotice" role="status" hidden style="position:absolute;top:64px;left:12px;right:12px;z-index:800;background:#fff3cc;color:#352700;border:2px solid #c18a18;border-radius:5px;padding:10px;font:600 13px/1.4 sans-serif;pointer-events:none">EXEMPLO VISUAL · Localização fictícia, não oficial · Símbolos sem escala</div>
                 <div id="modeBadge" title="Fase de Definição de Âmbito (PDA), anterior ao EIA">
                     <span class="sw" id="modeBadgeDot"></span>
-                    <span id="modeBadgeLabel">Fase: Proposta de Definição do Âmbito (PDA)</span>
+                    <span id="modeBadgeLabel">Área de estudo solar · implantação dos painéis por definir</span>
                 </div>
                 <div id="basemapToggle" onclick="toggleBasemap()">
                     <span class="sw" id="basemapDot"></span>
@@ -152,6 +165,8 @@
     <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
         integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin="anonymous"></script>
     <script src="assets/js/map-performance.js"></script>
+    <script src="assets/js/penedo-geometry.js"></script>
+    <script src="assets/js/penedo-example.js"></script>
     <script src="assets/js/penedo.js"></script>
     <script src="assets/js/scripts.js"></script>
 </body>

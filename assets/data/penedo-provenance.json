@@ -1,0 +1,9 @@
+{
+  "verified_on": "2026-10-25",
+  "source_url": "https://participa.pt/contents/consultationdocument/csf_penedo_informacao_sig2026720125241.zip",
+  "sha256": "c5e5530d0badcf1b5e93f809382bdeaca17aa0c82ab1662179861105d6568798",
+  "source_crs": "EPSG:3763",
+  "output_crs": "EPSG:4326",
+  "simplification": false,
+  "note": "PDA: approximately 723 ha; official supplied polygon: approximately 632.21 ha. Discrepancy unresolved; polygon is not final panel layout."
+}

@@ -84,17 +84,20 @@
             <h2 class="content-title">Explorar por tipo de projeto</h2>
             <p class="process-intro">As consultas já encerradas permanecem disponíveis, com os mapas, documentos e datas de cada processo.</p>
             <div class="category-list" role="group" aria-label="Filtrar projetos por tipo">
-                <button class="category-filter is-active" type="button" data-filter="todos" aria-pressed="true">Todos <span>12</span></button>
+                <button class="category-filter is-active" type="button" data-filter="todos" aria-pressed="true">Todos <span>13</span></button>
                 <button class="category-filter" type="button" data-filter="eolica" aria-pressed="false">Eólica <span>5</span></button>
                 <button class="category-filter" type="button" data-filter="solar" aria-pressed="false">Solar <span>3</span></button>
                 <button class="category-filter" type="button" data-filter="hibrido" aria-pressed="false">Híbridos <span>1</span></button>
                 <button class="category-filter" type="button" data-filter="armazenamento" aria-pressed="false">Armazenamento <span>1</span></button>
                 <button class="category-filter" type="button" data-filter="industria" aria-pressed="false">Indústria extrativa <span>1</span></button>
-                <button class="category-filter" type="button" data-filter="hidricos" aria-pressed="false">Recursos hídricos <span>1</span></button>
+                <button class="category-filter" type="button" data-filter="hidricos" aria-pressed="false">Recursos hídricos <span>2</span></button>
             </div>
-            <p class="filter-result" id="filterResult" aria-live="polite">A mostrar todos os 12 projetos.</p>
+            <p class="filter-result" id="filterResult" aria-live="polite">A mostrar todos os 13 projetos.</p>
         </div>
         <div class="grid">
+            <a href="projeto-boavista.html" data-category="hidricos" aria-label="Consultar o Aproveitamento Hidroagrícola da Boavista">
+                <article class="process-card"><div class="pcb-top"><div class="project-meta"><span class="type">Recursos hídricos · regadio</span><span class="phase">Estudo prévio</span></div><span class="date-badge">Consulta pública não localizada</span></div><h4 class="process-title">Aproveitamento Hidroagrícola da Boavista</h4><p>Albufeira e quatro blocos de rega, com 182 ha efetivamente regados previstos. Caria, Moimenta da Beira. Promotor: Município de Moimenta da Beira. Ficha documental, sem geometria verificada.</p></article>
+            </a>
             <a href="projeto-sophia.html" data-category="solar" aria-label="Consultar a Central Solar Fotovoltaica de Sophia">
                 <article class="process-card">
                     <div class="pcb-top">
@@ -162,10 +165,10 @@
                 <article class="process-card">
                     <div class="pcb-top">
                         <div class="project-meta"><span class="type">Energia solar</span><span class="phase">PDA</span></div>
-                        <span class="date-badge">Fase de definição do âmbito</span>
+                        <span class="date-badge is-closed">Consulta PDA encerrada em 13/08/2026</span>
                     </div>
                     <h4 class="process-title">Central Solar Fotovoltaica de Penedo</h4>
-                    <p>142 MWp, ≈632 ha, entre Trancoso e Penedono. Hibridização com a Central Hidroelétrica de Foz
+                    <p>142 MWp entre Trancoso e Penedono. Área de estudo: ≈723 ha na PDA; ≈632,21 ha no SIG oficial. Hibridização com a Central Hidroelétrica de Foz
                         Tua. Promotor: Solar de Antas, Unipessoal Lda.</p>
                 </article>
             </a>
@@ -244,7 +247,7 @@
     </footer>
 
     <div class="landing-footer">
-      <p>Protótipo cívico e independente. Dados extraídos e verificados do Volume II do EIA. Não substitui os documentos 
+      <p>Protótipo cívico e independente. Informação baseada nos documentos oficiais identificados em cada ficha. Não substitui os documentos
         oficiais nem o processo formal de participação pública em <a href="https://participa.pt" target="_blank" rel="noopener">participa.pt</a>.</p>
       <details class="privacy-note">
         <summary>Privacidade e medição de audiência</summary>
