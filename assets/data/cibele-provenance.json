@@ -1,0 +1,10 @@
+{
+  "verified_on": "2026-12-23",
+  "source_url": "https://siaia.apambiente.pt/AIADOC/AIA3971/sig_gpkg202612912533.zip",
+  "source_file": "Projeto_PE_Cibele_20261106.gpkg",
+  "sha256": "99e61675a76fb5f4e823f6aad92df5062555053512951a48b3c818f9c94ba628",
+  "source_crs": "EPSG:3763",
+  "output_crs": "EPSG:4326",
+  "simplification": false,
+  "note": "Official SIG supplied with the EIA (AIA 3971). Turbine points AG2-AG15 match Quadro 4.3 of the technical report (AG1 was removed after the PDA opinion and numbering was kept). Aerial line (Alternative A) and buried cable trench (Alternative B) are alternatives, not both to be built. The _mm access layers duplicate the _real layers and were omitted."
+}

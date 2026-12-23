@@ -53,6 +53,14 @@ Proposta solar entre Trancoso e Penedono, em hibridização com a Central Hidroe
 - Geometria oficial completa, sem simplificação; não representa a implantação dos painéis.
 - Alternativas de corredor para a linha elétrica de 400 kV até à Subestação de Armamar.
 
+### Parque Eólico de Cibele
+
+Projeto híbrido eólico+solar entre Cadaval, Rio Maior e Azambuja (AIA 3971), em consulta pública até 25/01/2027. Prevê 14 aerogeradores de 4,5 MW junto à central solar de Cibele em construção, partilhando a ligação à rede sem aumentar a injeção licenciada de 100 MVA.
+
+- Geometria oficial completa do SIG do EIA, sem simplificação: aerogeradores AG2–AG15, plataformas, acessos e as duas alternativas de ligação (aérea/enterrada).
+- Ruído medido e previsto nos sete recetores do EIA, sem simulador do site.
+- Divergências internas do EIA explicitadas (potência, produção, rotor, emissões evitadas).
+
 ### Aproveitamento Hidroagrícola da Boavista
 
 Ficha documental do estudo prévio de regadio em Caria, Moimenta da Beira, com 182 ha efetivamente regados previstos. Inclui fontes municipais e o concurso para projeto de execução e EIA. Sem geometria ou consulta pública verificada; não são desenhados pontos ou limites aproximados.

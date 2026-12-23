@@ -34,7 +34,7 @@ class ProjectSources(unittest.TestCase):
         self.assertEqual(json.loads(js.split('const PENEDO_GEOMETRY = ',1)[1].strip().rstrip(';')),data)
 
     def test_navigation_and_local_assets(self):
-        for filename in ['index.html','projetopenedo.html','limitacoes-penedo.html','projeto-boavista.html']:
+        for filename in ['index.html','projetopenedo.html','limitacoes-penedo.html','projeto-boavista.html','projeto-cibele.html','limitacoes-cibele.html']:
             page=Page(filename)
             ids=[a['id'] for _,a in page.tags if a.get('id')]
             self.assertEqual(len(ids),len(set(ids)),filename)
@@ -45,18 +45,20 @@ class ProjectSources(unittest.TestCase):
                         self.assertTrue((ROOT/unquote(parsed.path)).exists(),(filename,value))
         page=Page('index.html')
         cards=[a for t,a in page.tags if t=='a' and a.get('data-category')]
-        self.assertEqual(len(cards),14)
+        self.assertEqual(len(cards),15)
         self.assertEqual(Counter(a['data-category'] for a in cards)['hidricos'],2)
         self.assertEqual(Counter(a['data-category'] for a in cards)['solar'],4)
         self.assertEqual(sum(a['href']=='projeto-sol-evora.html' for a in cards),1)
         self.assertEqual(sum(a['href']=='projeto-boavista.html' for a in cards),1)
+        self.assertEqual(sum(a['href']=='projeto-cibele.html' for a in cards),1)
+        self.assertEqual(Counter(a['data-category'] for a in cards)['hibrido'],2)
         xml=ElementTree.parse(ROOT/'sitemap.xml')
         self.assertIn('https://mapaambiental.com/projeto-boavista.html',[e.text for e in xml.iter()])
 
     def test_all_canonical_pages(self):
         stubs={'home.html','projetobigbatt.html','projetocereiro.html','projetoguarda.html'}
         canonical=sorted(p.name for p in ROOT.glob('*.html') if p.name not in stubs)
-        self.assertEqual(len(canonical),28)
+        self.assertEqual(len(canonical),30)
         for filename in canonical:
             page=Page(filename)
             html_attrs=[a for t,a in page.tags if t=='html']
@@ -126,5 +128,35 @@ class ProjectSources(unittest.TestCase):
         self.assertIn('Consulta pública', (ROOT/'index.html').read_text())
         self.assertIn('Geometria oficial não localizada',text)
         self.assertIn('182 ha',text)
+
+    def test_cibele_geometry(self):
+        data=json.loads((ROOT/'assets/data/cibele.geojson').read_text())
+        by_layer={}
+        for f in data['features']:
+            by_layer.setdefault(f['properties']['layer'],[]).append(f)
+        self.assertEqual({k:len(v) for k,v in by_layer.items()},
+            {'turbines':14,'platforms':14,'accessNew':40,'accessUpgrade':32,
+             'lineAerial':2,'lineBuried':2,'internalCables':14,'switchPosts':2,
+             'substation':1,'yard':1,'protectionStrip':1})
+        names=sorted((f['properties']['name'] for f in by_layer['turbines']),key=lambda n:int(n[2:]))
+        self.assertEqual(names,[f'AG{i}' for i in range(2,16)])
+        back=Transformer.from_crs(4326,3763,always_xy=True)
+        for f in data['features']:
+            g=shape(f['geometry'])
+            self.assertTrue(g.is_valid)
+            x1,y1,x2,y2=g.bounds
+            self.assertTrue(-9.1<x1<=x2<-8.8 and 39.1<y1<=y2<39.4)
+            if 'length_km_epsg3763' in f['properties']:
+                self.assertAlmostEqual(transform(back.transform,g).length/1000,
+                    f['properties']['length_km_epsg3763'],places=4)
+            if 'area_ha_epsg3763' in f['properties']:
+                self.assertAlmostEqual(transform(back.transform,g).area/10000,
+                    f['properties']['area_ha_epsg3763'],places=4)
+        self.assertAlmostEqual(sum(f['properties']['length_km_epsg3763']
+            for f in by_layer['lineAerial']),3.241,places=3)
+        self.assertAlmostEqual(sum(f['properties']['length_km_epsg3763']
+            for f in by_layer['lineBuried']),3.329,places=3)
+        js=(ROOT/'assets/js/cibele-geometry.js').read_text()
+        self.assertEqual(json.loads(js.split('const CIBELE_GEOMETRY = ',1)[1].strip().rstrip(';')),data)
 
 if __name__=='__main__': unittest.main()
