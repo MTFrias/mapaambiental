@@ -72,8 +72,9 @@
                         </div>
                         <div class="sidebar-key-row">
                             <i class="data-key-dot exploratory"></i>
-                            <span>Blocos de módulos: envelope derivado pelo site a partir das 25 090 mesas
-                                oficiais; inclui o espaçamento entre filas.</span>
+                            <span>Blocos de módulos com o mapa afastado: envelope derivado pelo site a partir
+                                das 25 090 mesas oficiais, incluindo o espaçamento entre filas. Ao aproximar, o
+                                mapa desenha as mesas individuais oficiais.</span>
                         </div>
                     </div>
                 </div>
@@ -224,6 +225,11 @@
                         <label for="ly-modulos">Blocos de módulos (envelope derivado)</label>
                     </div>
                     <div class="layer-row">
+                        <input type="checkbox" id="ly-mesas" checked onchange="toggleLayer('mesas', this.checked)">
+                        <span class="swatch" style="background:#1E3A24"></span>
+                        <label for="ly-mesas">Mesas dos painéis (geometria oficial, ao aproximar)</label>
+                    </div>
+                    <div class="layer-row">
                         <input type="checkbox" id="ly-desmatacao" onchange="toggleLayer('desmatacao', this.checked)">
                         <span class="swatch" style="background:#A8501F"></span>
                         <label for="ly-desmatacao">Área de desmatação dos módulos (726 ha)</label>
@@ -267,7 +273,9 @@
                     </div>
                     <div class="map-accuracy-note"><strong>Precisão cartográfica:</strong> geometria oficial do
                         GeoPackage do EIA (EPSG:3763), convertida para EPSG:4326 com simplificação de contornos
-                        entre 1 e 10 m conforme a camada. A linha subterrânea de 30 kV entre o Núcleo Norte e o
+                        entre 1 e 10 m conforme a camada. As 25 090 mesas dos painéis são desenhadas sem
+                        simplificação ao aproximar o mapa; afastado, veem-se os blocos (envelope derivado, com o
+                        espaçamento entre filas). A linha subterrânea de 30 kV entre o Núcleo Norte e o
                         Central e os troços subterrâneos da linha de 60 kV não estão desenhados.</div>
                 </div>
 

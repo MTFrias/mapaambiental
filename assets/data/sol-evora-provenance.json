@@ -8,5 +8,13 @@
   "source_crs": "EPSG:3763",
   "output_crs": "EPSG:4326",
   "coordinate_rounding_decimals": 6,
-  "note": "Panel tables and other repeated elements dissolved per nucleus/layer; outline simplification tolerance recorded per feature. Areas/lengths measured on official EPSG:3763 geometry before simplification. Fence polygons total 912.26 ha, matching the 912.25 ha in the non-technical summary (RNT, Tabela 3.1 and section 3.2.1)."
+  "panel_tables_file": "assets/data/sol-evora-mesas.json",
+  "panel_tables_count": 25090,
+  "panel_tables_area_ha_epsg3763": 225.33,
+  "panel_tables_count_by_nucleus": {
+    "central": 12441,
+    "norte": 4331,
+    "este": 8318
+  },
+  "note": "Panel tables dissolved per nucleus/layer into a derived envelope for far zoom, and exported individually, unsimplified, in sol-evora-mesas.json for close zoom. Outline simplification tolerance recorded per feature. Areas/lengths measured on official EPSG:3763 geometry before simplification. Fence polygons total 912.26 ha, matching the 912.25 ha in the non-technical summary (RNT, Tabela 3.1 and section 3.2.1)."
 }
