@@ -179,24 +179,24 @@
     <h2>Proposta de Programa Setorial das ZAER</h2>
     <p class="lede">Visualização da proposta oficial das zonas identificadas pelo LNEG / IST (equipa coordenada por Maria do Rosário Partidário, a pedido da EMER 2030) como preferencialmente adequadas para acelerar o licenciamento de centrais solares fotovoltaicas e eólicas em terra, no âmbito da Diretiva Europeia RED III.</p>
 
-    <div class="purpose-note"><b>Como ler o mapa:</b> ative ou desative as camadas e aproxime para explorar as zonas. É uma visualização orientadora; não define limites cadastrais nem decisões de licenciamento.</div>
+    <div class="purpose-note"><b>Camadas temporariamente indisponíveis:</b> as imagens de sobreposição das zonas solar e eólica não estão neste repositório, pelo que as camadas estão desativadas até os ficheiros originais serem repostos. A informação e os critérios abaixo mantêm-se. É uma visualização orientadora; não define limites cadastrais nem decisões de licenciamento.</div>
     <a class="map-jump" href="#map">Explorar o mapa ↓</a>
 
-    <label class="layer-toggle on solar" id="toggleSolar" for="chkSolar">
-      <input type="checkbox" id="chkSolar" name="camadas" value="solar" checked>
+    <label class="layer-toggle solar" id="toggleSolar" for="chkSolar">
+      <input type="checkbox" id="chkSolar" name="camadas" value="solar" disabled>
       <span class="swatch solar"></span>
       <div class="lt-text">
         <b>ZAER Solar Fotovoltaica</b>
-        <span>371 348 ha mapeados</span>
+        <span>371 348 ha mapeados · camada indisponível</span>
       </div>
     </label>
 
-    <label class="layer-toggle on eolica" id="toggleEolica" for="chkEolica">
-      <input type="checkbox" id="chkEolica" name="camadas" value="eolica" checked>
+    <label class="layer-toggle eolica" id="toggleEolica" for="chkEolica">
+      <input type="checkbox" id="chkEolica" name="camadas" value="eolica" disabled>
       <span class="swatch eolica"></span>
       <div class="lt-text">
         <b>ZAER Eólica</b>
-        <span>84 489 ha mapeados</span>
+        <span>84 489 ha mapeados · camada indisponível</span>
       </div>
     </label>
 
@@ -244,40 +244,11 @@ L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png', {
   maxZoom: 19
 }).addTo(map);
 
-/* These two PNGs were pre-warped in Python (bilinear resampling from
-   the original raster into a plain equirectangular WGS84 grid, using
-   an affine transform calibrated against the real ETRS89/PT-TM06
-   boundary of mainland Portugal). They deliberately contain only the
-   coloured ZAER areas: the Carto basemap remains the single source of
-   country borders and labels, avoiding a misaligned duplicate outline. */
-const imgBounds = [[36.70, -9.65], [42.40, -6.05]];
-
-const solarLayer  = L.imageOverlay('assets/zaer_solar_overlay.png',  imgBounds, {opacity:0.85});
-const eolicaLayer = L.imageOverlay('assets/zaer_eolica_overlay.png', imgBounds, {opacity:0.85});
-
-solarLayer.addTo(map);
-eolicaLayer.addTo(map);
-
-const legend = L.control({position:'bottomright'});
-legend.onAdd = () => {
-  const div = L.DomUtil.create('div', 'map-legend');
-  div.setAttribute('aria-label', 'Legenda do mapa');
-  div.innerHTML = '<div class="map-legend__title">Camadas visíveis</div>' +
-    '<div class="map-legend__item"><span class="map-legend__swatch" style="background:#FFA500"></span>Solar fotovoltaica</div>' +
-    '<div class="map-legend__item"><span class="map-legend__swatch" style="background:#1E6FEB"></span>Eólica</div>';
-  L.DomEvent.disableClickPropagation(div);
-  return div;
-};
-legend.addTo(map);
-
-document.getElementById('chkSolar').addEventListener('change', e=>{
-  if(e.target.checked){ solarLayer.addTo(map); document.getElementById('toggleSolar').classList.add('on'); }
-  else { map.removeLayer(solarLayer); document.getElementById('toggleSolar').classList.remove('on'); }
-});
-document.getElementById('chkEolica').addEventListener('change', e=>{
-  if(e.target.checked){ eolicaLayer.addTo(map); document.getElementById('toggleEolica').classList.add('on'); }
-  else { map.removeLayer(eolicaLayer); document.getElementById('toggleEolica').classList.remove('on'); }
-});
+/* As imagens de sobreposição das ZAER (solar e eólica) não estão
+   presentes neste repositório, pelo que as camadas estão desativadas
+   (checkboxes disabled) em vez de referenciar ficheiros inexistentes.
+   Para as reativar é preciso repor os PNG georreferenciados originais
+   e voltar a criar os L.imageOverlay correspondentes. */
 </script>
 
 <script src="assets/js/scripts.js"></script>
