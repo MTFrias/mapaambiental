@@ -45,8 +45,10 @@ class ProjectSources(unittest.TestCase):
                         self.assertTrue((ROOT/unquote(parsed.path)).exists(),(filename,value))
         page=Page('index.html')
         cards=[a for t,a in page.tags if t=='a' and a.get('data-category')]
-        self.assertEqual(len(cards),13)
+        self.assertEqual(len(cards),14)
         self.assertEqual(Counter(a['data-category'] for a in cards)['hidricos'],2)
+        self.assertEqual(Counter(a['data-category'] for a in cards)['solar'],4)
+        self.assertEqual(sum(a['href']=='projeto-sol-evora.html' for a in cards),1)
         self.assertEqual(sum(a['href']=='projeto-boavista.html' for a in cards),1)
         xml=ElementTree.parse(ROOT/'sitemap.xml')
         self.assertIn('https://mapaambiental.com/projeto-boavista.html',[e.text for e in xml.iter()])
@@ -54,7 +56,7 @@ class ProjectSources(unittest.TestCase):
     def test_all_canonical_pages(self):
         stubs={'home.html','projetobigbatt.html','projetocereiro.html','projetoguarda.html'}
         canonical=sorted(p.name for p in ROOT.glob('*.html') if p.name not in stubs)
-        self.assertEqual(len(canonical),26)
+        self.assertEqual(len(canonical),28)
         for filename in canonical:
             page=Page(filename)
             html_attrs=[a for t,a in page.tags if t=='html']
@@ -90,6 +92,31 @@ class ProjectSources(unittest.TestCase):
         expected={'https://mapaambiental.com/'} | {
             f'https://mapaambiental.com/{name}' for name in canonical if name!='index.html'}
         self.assertEqual(locs,expected)
+
+    def test_sol_evora_geometry(self):
+        data=json.loads((ROOT/'assets/data/sol-evora.geojson').read_text())
+        by_id={f['id']:f for f in data['features']}
+        # Official fence polygons total 912.26 ha in EPSG:3763, matching the
+        # 912.25 ha in the EIA non-technical summary.
+        fence=sum(by_id[i]['properties']['area_ha_epsg3763'] for i in
+                  ['vedacao-central','vedacao-norte','vedacao-este','vedacao-bess'])
+        self.assertAlmostEqual(fence,912.263,places=2)
+        self.assertAlmostEqual(by_id['linha-60kv']['properties']['length_km_epsg3763'],13.619,places=2)
+        self.assertAlmostEqual(by_id['linha-400kv']['properties']['length_km_epsg3763'],1.577,places=2)
+        self.assertEqual(sum(1 for f in data['features']
+                             if f['properties']['layer']=='apoios-60kv'),63)
+        self.assertEqual(sum(1 for f in data['features']
+                             if f['properties']['layer']=='apoios-400kv'),8)
+        for feature in data['features']:
+            g=shape(feature['geometry'])
+            self.assertTrue(g.is_valid,feature['id'])
+            x1,y1,x2,y2=g.bounds
+            self.assertTrue(-8<x1<=x2<-7.5 and 38.4<y1<=y2<38.9,feature['id'])
+        js=(ROOT/'assets/js/sol-evora-geometry.js').read_text()
+        self.assertEqual(json.loads(js.split('const SOL_EVORA_GEOMETRY = ',1)[1].strip().rstrip(';')),data)
+        provenance=json.loads((ROOT/'assets/data/sol-evora-provenance.json').read_text())
+        self.assertEqual(provenance['source_crs'],'EPSG:3763')
+        self.assertEqual(len(provenance['archive_sha256']),64)
 
     def test_boavista_has_no_invented_geometry(self):
         page=Page('projeto-boavista.html')

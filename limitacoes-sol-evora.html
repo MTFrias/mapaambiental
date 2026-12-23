@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mapa Ambiental: Limitações projeto Sol de Évora</title>
+    <meta name="description" content="Limitações do mapa da Central Fotovoltaica Sol de Évora: EIA em consulta pública sem decisão, geometria oficial simplificada e divergências entre o EIA e o promotor.">
+    <link rel="canonical" href="https://mapaambiental.com/limitacoes-sol-evora.html">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Mapa Ambiental">
+    <meta property="og:locale" content="pt_PT">
+    <meta property="og:title" content="Mapa Ambiental: Limitações projeto Sol de Évora">
+    <meta property="og:description" content="Limitações do mapa da Central Fotovoltaica Sol de Évora: EIA em consulta pública sem decisão, geometria oficial simplificada e divergências entre o EIA e o promotor.">
+    <meta property="og:url" content="https://mapaambiental.com/limitacoes-sol-evora.html">
+    <meta property="og:image" content="https://mapaambiental.com/assets/images/hero-1600.webp">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Mapa Ambiental: Limitações projeto Sol de Évora">
+    <meta name="twitter:description" content="Limitações do mapa da Central Fotovoltaica Sol de Évora: EIA em consulta pública sem decisão, geometria oficial simplificada e divergências entre o EIA e o promotor.">
+    <meta name="twitter:image" content="https://mapaambiental.com/assets/images/hero-1600.webp">
+
+    <link rel="stylesheet" href="assets/css/style.css" />
+</head>
+
+<body>
+    <nav class="nav-content" aria-label="Navegação principal">
+        <div class="menu-content">
+            <a href="index.html" aria-label="Página principal">
+                <h4 class="header-logo">Mapa Ambiental</h4>
+            </a>
+            <ul class="main-menu">
+                <li><a href="about.html" class="menu-link">Sobre Nós</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main>
+        <section class="why-section">
+            <div class="title-content">
+                <a href="projeto-sol-evora.html" class="return-link return-text">Voltar ao projeto</a>
+                <h1 class="intro-title">Limitações do projeto Sol de Évora</h1>
+                <span class="description-text">O que este mapa não consegue responder, e porquê</span>
+            </div>
+        </section>
+        <section class="main-section">
+            <article class="about-text">
+                <h3>O EIA está em consulta pública e ainda não há decisão</h3>
+                <p>Esta página foi preparada durante a consulta pública do Estudo de Impacte Ambiental (EIA), aberta
+                    no Participa de 3 de dezembro de 2026 a 18 de janeiro de 2027 (processo AIA 3924, estado
+                    verificado em 23/12/2026). Não existe ainda Declaração de Impacte Ambiental nem qualquer decisão
+                    sobre o projeto. Tudo o que a página apresenta como impactes, medidas e compensações são
+                    previsões e propostas do EIA do promotor, ainda em avaliação pela Comissão de Avaliação — podem
+                    ser alteradas, condicionadas ou rejeitadas.
+                </p>
+                <div class="featured-callout">
+                    <h5 class="featured-callout-title">Consequência direta</h5>
+                    <p>Os números desta página descrevem o projeto tal como foi submetido a consulta, não um projeto
+                        aprovado. A página deve ser atualizada depois de 18 de janeiro de 2027 e quando houver
+                        decisão.</p>
+                </div>
+
+                <h3>A fonte principal é o Resumo Não Técnico</h3>
+                <p>Os dados foram extraídos do Volume 2 do EIA (Resumo Não Técnico, W24.038, 11/11/2026) e da
+                    geometria oficial do Volume 3, Anexo C (GeoPackage), descarregados da consulta do Participa. Os
+                    restantes volumes — relatório síntese, anexos técnicos completos, peças desenhadas, plano de
+                    gestão ambiental da obra e o aditamento com as respostas aos pedidos de elementos adicionais da
+                    Comissão de Avaliação — não foram lidos integralmente. Detalhes que só existam nesses volumes
+                    podem não estar refletidos aqui. As referências de página são as do Resumo Não Técnico.
+                </p>
+
+                <h3>Geometria oficial, mas simplificada e parcialmente derivada</h3>
+                <p>A vedação, as subestações, as linhas, os apoios, a cortina arbórea, os estaleiros e a área de
+                    estudo vêm do GeoPackage oficial do EIA (EPSG:3763), convertido para EPSG:4326 com simplificação
+                    de contornos entre 1 e 10 metros conforme a camada, para o mapa carregar depressa. As áreas e
+                    comprimentos citados foram medidos pelo site sobre a geometria oficial antes da simplificação.
+                </p>
+                <p>Os blocos de módulos são geometria derivada: o GeoPackage contém 25 090 mesas individuais
+                    (225,33 ha no total, medição do site), demasiado pesadas para desenhar uma a uma; o mapa mostra
+                    o envelope dessas mesas unidas com um fecho de 5 metros, que inclui o espaçamento entre filas e
+                    por isso cobre uma área maior do que os painéis. A linha subterrânea de 30 kV entre o Núcleo
+                    Norte e o Central (cerca de 3,2 km) e os troços subterrâneos da linha de 60 kV (87 m) não estão
+                    desenhados. A área de estudo (buffer de 500 m) é a zona caracterizada pelo EIA, não uma área
+                    afetada pelo projeto.
+                </p>
+
+                <h3>Divergências entre o EIA e o promotor</h3>
+                <p>A página do codesenvolvedor Hyperion Renewables apresenta valores diferentes dos do EIA em
+                    consulta: produção de 1 200 GWh/ano contra 913,1 GWh/ano, emissões evitadas de 200 000 t de
+                    CO₂/ano contra cerca de 17,8 mil t/ano, potência de 480 MWp contra 481,226 MWp e linha de
+                    400 kV de 1,6 km contra cerca de 1,57 km. Esta página usa os valores do EIA e regista a
+                    divergência sem a resolver: só os documentos oficiais do processo podem confirmar qual está
+                    correto. Dentro do próprio Resumo Não Técnico há pequenas inconsistências — as áreas dos núcleos
+                    e do BESS somam 912,16 ha, abaixo do total de 912,25 ha, e a Tabela 3.1 escreve «5 015 MWh» por contentor
+                    de bateria quando o texto e a aritmética confirmam 5 015 kWh.
+                </p>
+
+                <h3>O que não foi possível confirmar</h3>
+                <p>A ficha do processo no SIAIA (AIA 3924) não mostra datas de consulta nem decisão; as datas vêm do
+                    Participa e do edital da APA divulgado pelas juntas de freguesia. As datas da fase anterior de
+                    Proposta de Definição do Âmbito (PDA 242) divergem entre o SIAIA e outras fontes, pelo que esta
+                    página apenas regista, conforme o Resumo Não Técnico, que a Autoridade de AIA decidiu não
+                    vincular o EIA à PDA, com recomendações. A imprensa refere ainda o arranque de 205 oliveiras,
+                    número que não foi encontrado no Resumo Não Técnico — que menciona apenas olival residual e a
+                    afetação de olivais como condicionante — e por isso não é apresentado como facto nesta página.
+                </p>
+                <p>O Resumo Não Técnico também não apresenta alternativas de localização ou de implantação: apenas o
+                    cenário de não realização do projeto e a justificação pela capacidade reservada na Subestação do
+                    Divor. Sem alternativas nos documentos consultados, o mapa não pode mostrar o que foi comparado
+                    antes desta implantação.
+                </p>
+
+                <h3>Previsões não são medições</h3>
+                <p>Produção de energia, emissões evitadas, ruído, visibilidade e efeitos sobre espécies são
+                    modelações do EIA, com pressupostos próprios. A eficácia das medidas — cortina arbórea, plano de
+                    biodiversidade, compensação de quercíneas, sinalização para avifauna — depende da implementação
+                    e da monitorização futura, que o próprio EIA reconhece serem determinantes. As compensações
+                    municipais e comunitárias dependem ainda de protocolos a celebrar e, fora do quadro legal, não
+                    são vinculativas nesta fase.
+                </p>
+            </article>
+        </section>
+    </main>
+
+    <section class="why-section">
+        <h5>Porque existe</h5>
+        <p>
+            Acreditamos que uma sociedade mais informada participa de forma mais consciente.
+            Por isso, reunimos informação oficial num único espaço, tornando os processos de
+            participação pública mais acessíveis e transparentes.
+        </p>
+    </section>
+
+    <footer class="footer-content">
+        <p class="footer-copy">&copy; - <span id="current-year"></span>Mapa Ambiental</p>
+        <ul class="footer-menu">
+            <li><a href="about.html" class="menu-link">Sobre Nós</a></li>
+        </ul>
+        <a class="back-to-top" href="#"><img src="assets/images/arrow-up-64.png" alt="Voltar ao topo" class="arrow-btn" width="64" height="64" loading="lazy" decoding="async"></a>
+    </footer>
+
+    <div class="landing-footer">
+        <p>Protótipo cívico e independente. Dados extraídos do Resumo Não Técnico e do GeoPackage do EIA da Central
+            Fotovoltaica Sol de Évora (AIA 3924), em consulta pública até 18 de janeiro de 2027. Não substitui os
+            documentos oficiais nem o processo formal de participação pública em
+            <a href="https://participa.pt" target="_blank" rel="noopener">participa.pt</a>.</p>
+    </div>
+
+    <script src="assets/js/scripts.js"></script>
+</body>
+
+</html>
