@@ -124,6 +124,14 @@ Estudo prévio de uma nova barragem entre Alcoutim e Castro Marim para reforço 
 - Albufeiras previstas entre 491 e 609 hectares e capacidades entre 99 e 124 hm³.
 - Síntese dos impactes na ribeira, biodiversidade, vegetação, património e propriedades afetadas.
 
+### Central Fotovoltaica Sol de Évora
+
+Central solar com baterias nos concelhos de Évora e Arraiolos, em consulta pública do EIA até 18 de janeiro de 2027 (AIA 3924).
+
+- 481,226 MWp, 702 520 módulos e 912,25 hectares vedados em três núcleos.
+- Baterias de 200 MW / 802,4 MWh, subestações novas e linhas de 60 kV e 400 kV até à Subestação do Divor (REN).
+- Geometria oficial do GeoPackage do EIA (Anexo C), convertida por `scripts/convert-sol-evora.py`; impactes, efeitos cumulativos e divergências entre o EIA e o promotor registados na página.
+
 ## Fontes e critérios
 
 Os dados são extraídos de documentação pública, incluindo Estudos de Impacte Ambiental, Propostas de Definição do Âmbito, relatórios temáticos e elementos disponibilizados pelas entidades responsáveis pelos processos. Cada mapa identifica as fontes concretas usadas na respetiva análise.
@@ -158,11 +166,11 @@ O site é estático e não necessita de servidor aplicacional nem de base de dad
 ├── zaer.html                  # Mapa das ZAER
 ├── sitemap.xml                # URLs canónicos para motores de busca
 ├── docs/                      # Notas de verificação de fontes por projeto
-├── scripts/                   # Conversões geográficas reproduzíveis (Penedo)
+├── scripts/                   # Conversões geográficas reproduzíveis (Penedo, Sol de Évora)
 ├── tests/                     # Testes (unittest) de fontes, páginas e geometria
 └── assets/
     ├── css/style.css          # Estilos partilhados
-    ├── data/                  # Geometria oficial convertida e proveniência (Penedo)
+    ├── data/                  # Geometria oficial convertida e proveniência (Penedo, Sol de Évora)
     ├── images/                # Imagens do site
     └── js/
         ├── scripts.js         # Funcionalidades comuns e consentimento

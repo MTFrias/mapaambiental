@@ -1,0 +1,12 @@
+{
+  "verified_on": "2026-12-23",
+  "process": "AIA 3924 — Central Fotovoltaica Sol de Évora",
+  "consultation_url": "https://participa.pt/pt/consulta/central-fotovoltaica-sol-de-evora",
+  "source_document": "EIA Volume 3 — Anexos Técnicos (Parte 2), Anexo C — GeoPackage",
+  "source_file_in_archive": "Volume3-AnexosTecnicos/Anexo_C-GeoPackage/D02_W24038_ImplantacaoProjeto.gpkg",
+  "archive_sha256": "2d1e2ca9deb2f4054389a07e2de718e7a86a995dfef6e934e0e147cf4bff7197",
+  "source_crs": "EPSG:3763",
+  "output_crs": "EPSG:4326",
+  "coordinate_rounding_decimals": 6,
+  "note": "Panel tables and other repeated elements dissolved per nucleus/layer; outline simplification tolerance recorded per feature. Areas/lengths measured on official EPSG:3763 geometry before simplification. Fence polygons total 912.26 ha, matching the 912.25 ha in the non-technical summary (RNT, Tabela 3.1 and section 3.2.1)."
+}
