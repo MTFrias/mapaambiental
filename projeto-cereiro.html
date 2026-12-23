@@ -107,6 +107,12 @@
                         <label for="ly-area">Área de estudo da Central Solar (≈ 532 ha)</label>
                     </div>
                     <div class="layer-row">
+                        <input type="checkbox" id="ly-paineis" checked onchange="toggleSolarRows(this.checked)">
+                        <span class="swatch" style="background:#1d3a52"></span>
+                        <label for="ly-paineis">Filas ilustrativas de painéis (ao aproximar)</label>
+                    </div>
+                    <p class="lg-note">Filas ilustrativas dentro da área de estudo oficial, para mostrar o impacto visual. A disposição exata das mesas não consta da geometria oficial.</p>
+                    <div class="layer-row">
                         <input type="checkbox" id="ly-corridorA" checked
                             onchange="toggleLayer('corridorA', this.checked)">
                         <span class="swatch" style="background:#2F5233"></span>
@@ -163,6 +169,7 @@
     <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
         integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin="anonymous"></script>
     <script src="assets/js/map-performance.js"></script>
+    <script src="assets/js/solar-panels.js"></script>
     <script src="assets/js/cereiro.js"></script>
     <script src="assets/js/scripts.js"></script>
 </body>

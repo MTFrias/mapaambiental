@@ -48,7 +48,7 @@
                     <h6 class="mode-title">Onde poderão ficar os painéis?</h6>
                     <p class="mode-note">O contorno amarelo delimita a área de estudo da central solar, entre Trancoso e Penedono. Não é a área ocupada por painéis. A PDA prevê cerca de 64 ha de painéis e inversores, mas os documentos consultados não apresentam a sua localização dentro deste contorno.</p>
                     <p class="mode-note">Os corredores que passam por Moimenta da Beira destinam-se à ligação elétrica, não à instalação dos painéis.</p>
-                    <div class="source-links"><button type="button" onclick="toggleSolarExample(true)">Ver exemplo ilustrativo de painéis</button><button type="button" onclick="focusSolarArea()">Ver área da central solar</button><button type="button" onclick="focusAllPenedo()">Ver central e corredores</button><a href="https://siaia.apambiente.pt/AIADOC/DA277/desenho_12026723115146.pdf">Planta oficial de enquadramento</a><a href="https://siaia.apambiente.pt/AIADOC/DA277/desenho_32026723115530.pdf">Condicionamentos da central solar</a></div>
+                    <div class="source-links"><button type="button" onclick="toggleSolarRows(true);map.setZoom(15)">Ver filas ilustrativas de painéis</button><button type="button" onclick="focusSolarArea()">Ver área da central solar</button><button type="button" onclick="focusAllPenedo()">Ver central e corredores</button><a href="https://siaia.apambiente.pt/AIADOC/DA277/desenho_12026723115146.pdf">Planta oficial de enquadramento</a><a href="https://siaia.apambiente.pt/AIADOC/DA277/desenho_32026723115530.pdf">Condicionamentos da central solar</a></div>
                 </div>
 
                 <div class="sb-section mode-section">
@@ -114,8 +114,8 @@
 
                 <div class="sb-section">
                     <h6 class="dark-title">Camadas do mapa</h6>
-                    <div class="layer-row"><input type="checkbox" id="ly-example" onchange="toggleSolarExample(this.checked)"><label for="ly-example">Exemplo visual de painéis — localização fictícia</label></div>
-                    <p class="lg-note">Camada ilustrativa opcional, sem escala e sem valor de implantação. Ativa para ampliar e selecionar os símbolos.</p>
+                    <div class="layer-row"><input type="checkbox" id="ly-paineis" checked onchange="toggleSolarRows(this.checked)"><span class="swatch" style="background:#1d3a52"></span><label for="ly-paineis">Filas ilustrativas de painéis (ao aproximar)</label></div>
+                    <p class="lg-note">Filas ilustrativas dentro da área de estudo oficial, para mostrar o impacto visual. A disposição exata das mesas não consta da geometria oficial; aproxima o mapa para as ver.</p>
                     <div class="layer-row">
                         <input type="checkbox" id="ly-area" checked onchange="toggleLayer('area', this.checked)">
                         <span class="swatch" style="background:#D9A441"></span>
@@ -180,7 +180,7 @@
         integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin="anonymous"></script>
     <script src="assets/js/map-performance.js"></script>
     <script src="assets/js/penedo-geometry.js"></script>
-    <script src="assets/js/penedo-example.js"></script>
+    <script src="assets/js/solar-panels.js"></script>
     <script src="assets/js/penedo.js"></script>
     <script src="assets/js/scripts.js"></script>
 </body>

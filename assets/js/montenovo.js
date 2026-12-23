@@ -430,3 +430,25 @@ estradasConstruir.forEach(ring => {
 
 /* Enquadra o mapa com o limite DGT completo */
 map.fitBounds(L.polygon(limiteDGT).getBounds(), {padding:[24,24]});
+
+/* Filas ilustrativas de painéis dentro da vedação oficial (≈148 ha;
+   área útil de painéis 271 866 m² ≈ 18% da vedação, daí espaçamento
+   ≈16 m para cobertura compatível). Estrutura das mesas não confirmada
+   nas fontes consultadas: filas este-oeste neutras, sem afirmar fixa
+   nem seguidor. Disposição exata não consta da geometria oficial. */
+const montenovoRows = addIllustrativeSolarRows(map, vedacaoSolar, {
+  orientation: 'EW', spacingM: 16, widthM: 3, minZoom: 13,
+  popupHtml: '<b>Filas ilustrativas de painéis</b><br>Dentro da vedação oficial; disposição exata das mesas não consta da geometria oficial.',
+  onClick: () => setInfo(areaPanelHtml(
+    "Ilustrativo, não oficial",
+    "Filas de painéis — Monte Novo",
+    `<div class="fact"><span class="k">Área da vedação</span><span class="v">≈ 148,00 ha</span></div>
+     <div class="fact"><span class="k">Área útil de painéis</span><span class="v">271 866 m² (PDA)</span></div>`,
+    "Filas ilustrativas dentro da vedação oficial — a disposição exata das mesas não consta da geometria oficial e a estrutura (fixa ou seguidor) não foi confirmada nas fontes consultadas. O espaçamento foi escolhido para a cobertura desenhada ser compatível com a área útil de painéis. Aproxima o mapa para ver as filas.",
+    SRC
+  ))
+});
+function toggleSolarRows(visible){
+  montenovoRows.setEnabled(visible);
+  document.getElementById('ly-paineis').checked = visible;
+}

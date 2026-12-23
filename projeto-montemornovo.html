@@ -121,6 +121,12 @@
                         <label for="ly-vedacaoSolar">Vedação da Central Solar (≈148 ha)</label>
                     </div>
                     <div class="layer-row">
+                        <input type="checkbox" id="ly-paineis" checked onchange="toggleSolarRows(this.checked)">
+                        <span class="swatch" style="background:#1d3a52"></span>
+                        <label for="ly-paineis">Filas ilustrativas de painéis na vedação (ao aproximar)</label>
+                    </div>
+                    <p class="lg-note">Filas ilustrativas dentro da vedação oficial, para mostrar o impacto visual. A disposição exata das mesas não consta da geometria oficial.</p>
+                    <div class="layer-row">
                         <input type="checkbox" id="ly-contornosSub" checked
                             onchange="toggleLayer('contornosSub', this.checked)">
                         <span class="swatch" style="background:#A33B3B"></span>
@@ -198,6 +204,7 @@
     <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
         integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin="anonymous"></script>
     <script src="assets/js/map-performance.js"></script>
+    <script src="assets/js/solar-panels.js"></script>
     <script src="assets/js/montenovo.js?v=2"></script>
     <script src="assets/js/scripts.js"></script>
 </body>
