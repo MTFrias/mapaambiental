@@ -409,6 +409,10 @@ a:hover {
     color: #17495d;
 }
 
+.grid > a[data-category="transportes"] .type {
+    color: #5d2a17;
+}
+
 .consultation-open {
     color: #1f6a39;
     font-weight: 700;

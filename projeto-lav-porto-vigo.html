@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Linha de Alta Velocidade Porto–Valença–Vigo (Lote 1B) | Mapa Ambiental</title>
+    <meta name="description" content="Mapa interativo do Lote 1B Braga/Valença da Linha de Alta Velocidade Porto–Vigo (AIA 3964): soluções A e B, corredor mais favorável, estações e consulta pública aberta até 25 de janeiro de 2027.">
+    <link rel="canonical" href="https://mapaambiental.com/projeto-lav-porto-vigo.html">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Mapa Ambiental">
+    <meta property="og:locale" content="pt_PT">
+    <meta property="og:title" content="Linha de Alta Velocidade Porto–Valença–Vigo (Lote 1B) | Mapa Ambiental">
+    <meta property="og:description" content="Mapa interativo do Lote 1B Braga/Valença da Linha de Alta Velocidade Porto–Vigo (AIA 3964): soluções A e B, corredor mais favorável, estações e consulta pública aberta até 25 de janeiro de 2027.">
+    <meta property="og:url" content="https://mapaambiental.com/projeto-lav-porto-vigo.html">
+    <meta property="og:image" content="https://mapaambiental.com/assets/images/hero-1600.webp">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Linha de Alta Velocidade Porto–Valença–Vigo (Lote 1B) | Mapa Ambiental">
+    <meta name="twitter:description" content="Mapa interativo do Lote 1B Braga/Valença da Linha de Alta Velocidade Porto–Vigo (AIA 3964): soluções A e B, corredor mais favorável, estações e consulta pública aberta até 25 de janeiro de 2027.">
+    <meta name="twitter:image" content="https://mapaambiental.com/assets/images/hero-1600.webp">
+
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+        integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="anonymous">
+    <link rel="stylesheet" href="assets/css/style.css" />
+</head>
+
+<body class="project-page">
+    <h1 class="visually-hidden">Linha Ferroviária de Alta Velocidade Porto–Valença–Vigo, Lote 1B Braga/Valença</h1>
+
+    <nav class="nav-content" aria-label="Navegação principal">
+        <div class="menu-content">
+            <a href="index.html" aria-label="Página principal">
+                <h4 class="header-logo">Mapa Ambiental</h4>
+            </a>
+            <ul class="main-menu">
+                <li><a href="about.html" class="menu-link">Sobre Nós</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main>
+        <div class="layout">
+            <aside id="sidebar">
+                <div id="dragHandle">Ver processos e camadas do mapa</div>
+
+                <div class="sb-section mode-section">
+                    <h6 class="mode-title">Consulta pública aberta</h6>
+                    <div class="mode-note" id="modeNote">O Estudo de Impacte Ambiental (EIA) do Estudo Prévio está
+                        em consulta pública no Participa de <strong>11 de dezembro de 2026 a 25 de janeiro de
+                            2027</strong> (processo AIA 3964). Estado verificado em 23/12/2026; ainda não há decisão
+                        nem corredor aprovado. O que está em discussão é qual das alternativas de traçado deve
+                        avançar para projeto de execução.
+                        <div class="source-links" style="margin-top:8px;">
+                            <a href="https://participa.pt/pt/consulta/linha-ferroviaria-de-alta-velocidade-porto-valenca-vigo-pf224-lote-1b-braga-valenca"
+                                target="_blank" rel="noopener">Participar no Participa</a>
+                        </div>
+                    </div>
+                    <div class="sidebar-key" aria-label="Como interpretar os dados no mapa">
+                        <div class="sidebar-key-title">Como interpretar:</div>
+                        <div class="sidebar-key-row">
+                            <i class="data-key-dot measured"></i>
+                            <span>Eixos das Soluções A e B, estações, túneis, pontes e barreiras acústicas: geometria
+                                oficial do Anexo 10 (SIG/KMZ) do EIA, convertida e simplificada.</span>
+                        </div>
+                        <div class="sidebar-key-row">
+                            <i class="data-key-dot predicted"></i>
+                            <span>Impactes, tráfego e calendário: previsões do EIA em estudo prévio, ainda em
+                                avaliação; não são medições nem compromissos de obra.</span>
+                        </div>
+                        <div class="sidebar-key-row">
+                            <i class="data-key-dot exploratory"></i>
+                            <span>Corredor verde e somas de habitações/expropriações: composição e cálculos do site a
+                                partir dos eixos e quadros oficiais, assinalados como tal.</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="sb-section">
+                    <h6 class="dark-title">Ficha técnica (Estudo Prévio)</h6>
+                    <div class="fact"><span class="k">Proponente e licenciador</span><span class="v">IP –
+                            Infraestruturas de Portugal, S.A.</span></div>
+                    <div class="fact"><span class="k">Processo</span><span class="v">AIA 3964 · PF224 Lote 1B
+                            Braga/Valença</span></div>
+                    <div class="fact"><span class="k">Autoridade de AIA</span><span class="v">Agência Portuguesa do
+                            Ambiente (APA)</span></div>
+                    <div class="fact"><span class="k">Fase</span><span class="v">Estudo Prévio (não é projeto de
+                            execução)</span></div>
+                    <div class="fact"><span class="k">Concelhos</span><span class="v">Braga · Vila Verde · Ponte de
+                            Lima · Paredes de Coura · Vila Nova de Cerveira · Valença</span></div>
+                    <div class="fact"><span class="k">Extensão</span><span class="v">Solução A: 66,616 km ·
+                            Solução B: 65,314 km, da ligação ao Ramal de Braga (Tadim/Aveleda) à Ponte Internacional
+                            do rio Minho</span></div>
+                    <div class="fact"><span class="k">Via</span><span class="v">Dupla, eletrificada, só passageiros;
+                            velocidade máxima de projeto de 250 km/h (mínima de 160 km/h para comboios
+                            convencionais; 100 km/h na ligação ao Ramal de Braga)</span></div>
+                    <div class="fact"><span class="k">Bitola</span><span class="v">Ibérica (1 668 mm) sobre
+                            travessas polivalentes, preparadas para futura migração para bitola europeia
+                            (1 435 mm)</span></div>
+                    <div class="fact"><span class="k">Estações novas</span><span class="v">Braga, Ponte de Lima e
+                            Valença</span></div>
+                    <div class="fact"><span class="k">Tráfego previsto</span><span class="v">29 comboios por dia e
+                            por sentido (21 Lisboa–Vigo e 8 Lisboa–Braga); Porto–Vigo em 1h00 na Fase 1 e 0h50 na
+                            Fase 2, sem paragens</span></div>
+                    <div class="fact"><span class="k">Calendário e investimento</span><span class="v">Construção
+                            prevista entre 2027 e 2032, entrada em serviço em 2034; investimento estimado de
+                            3 500 milhões de euros</span></div>
+                    <div class="lg-note" style="margin-top:8px;">Fonte: Resumo Não Técnico do EIA
+                        (PF224B_AMB.EP.10.01.01-RNT-02, novembro de 2026), capítulos 1 e 4 (pp. 1–5 e 10–33). O
+                        projeto reformula estudos da primeira década do século: a Declaração de Impacte Ambiental
+                        favorável condicionada de 29/12/2010 caducou.</div>
+                </div>
+
+                <div class="sb-section">
+                    <h6 class="dark-title">Duas soluções, quatro trechos</h6>
+                    <ul class="impact-list">
+                        <li><strong>Trecho 1</strong> (Braga–Cachopo, subtrechos 1.1 a 1.3): oito combinações
+                            possíveis (A1/B1 + A2/B2 + A3/B3 e ligação ao Ramal de Braga), na zona mais condicionada
+                            pela ocupação urbana da periferia de Braga. Inclui o túnel de Braga, com 2 972 m.</li>
+                        <li><strong>Trecho 2</strong> (Cachopo–Ponte de Lima): A4 (18,6 km) ou B4 (18,5 km), com as
+                            pontes dos rios Neiva, Trovela e Lima — esta última com cerca de 2,4 km.</li>
+                        <li><strong>Trecho 3</strong> (Ponte de Lima–Cossourado): A5 (16,7 km) ou B5 (16,4 km), com
+                            os túneis do Espinheiro e do Cossourado, ambos com mais de 3 km na Solução A.</li>
+                        <li><strong>Trecho 4</strong> (Cossourado–rio Minho): A6 (15,0 km) ou B6 (14,5 km), com a
+                            estação de Valença em localizações diferentes e a Ponte Internacional do rio Minho
+                            (4 260 m no total, incluindo o troço espanhol).</li>
+                    </ul>
+                    <div class="lg-note" style="margin-top:8px;">Fonte: RNT, secção 4.2 e Quadro 2 (pp. 11–14).
+                        Pontes e túneis nos Quadros 4 e 5 (pp. 28–30).</div>
+                </div>
+
+                <div class="sb-section">
+                    <h6 class="dark-title">Corredor mais favorável segundo o EIA</h6>
+                    <ul class="impact-list">
+                        <li><strong>Trecho 1: Alternativa 8</strong> (B1 + A2 + A3 e ligação ao Ramal de Braga),
+                            evitando a zona urbana de Panóias e a área industrial de Vila Verde.</li>
+                        <li><strong>Trecho 2: Alternativa 1</strong> (A4), mais favorável na componente humana,
+                            paisagem e ecologia.</li>
+                        <li><strong>Trecho 3: Alternativa 1</strong> (A5), evitando a proximidade à Casa Grande de
+                            Romarigães; a B5 tem pontuação global muito semelhante.</li>
+                        <li><strong>Trecho 4: Alternativa 2</strong> (B6), mais favorável em quase todos os
+                            fatores, exceto flora e áreas agrícolas/florestais.</li>
+                        <li>Somando os quadros do RNT (cálculo do site), este corredor afeta <strong>105
+                                habitações</strong> e cerca de <strong>293 ha</strong> a expropriar. A Solução A
+                            completa afetaria 103 habitações e 292 ha; a Solução B completa, 134 habitações e
+                            320 ha.</li>
+                    </ul>
+                    <div class="lg-note" style="margin-top:8px;">Fonte: RNT, capítulo 6 (pp. 60–64) e Quadros 3 e
+                        10 (pp. 28 e 38–39). O EIA conclui que há viabilidade ambiental com qualquer alternativa; a
+                        escolha final é da APA, na Declaração de Impacte Ambiental.</div>
+                </div>
+
+                <div class="sb-section">
+                    <h6 class="dark-title">Impactes principais segundo o EIA</h6>
+                    <ul class="impact-list">
+                        <li><strong>Habitações e expropriações:</strong> afetação direta de habitações em todos os
+                            trechos (Quadro 10: entre 2 e 38 por solução parcial). A Solução A implica demolir a
+                            capela de São Gonçalo e diversas habitações em Panóias; a conclusão do RNT fala em
+                            «mais de 106 famílias afetadas».</li>
+                        <li><strong>Ruído:</strong> previsões com o modelo CNOSSOS-EU; mesmo com barreiras
+                            acústicas, restam recetores com impacte de magnitude elevada (por exemplo, 3 no Trecho 2
+                            na alternativa B4 e 2 no Trecho 4 na B6). A localização das barreiras pode mudar no
+                            projeto de execução.</li>
+                        <li><strong>Vibrações:</strong> recetores com potencial risco de impacte, de magnitude
+                            moderada e globalmente pouco significativos; análise detalhada remetida para o projeto
+                            de execução.</li>
+                        <li><strong>Ecologia:</strong> destruição direta de coberto vegetal de magnitude elevada,
+                            risco de disseminação de espécies invasoras e efeito barreira mitigado por passagens
+                            hidráulicas, pontes e túneis. Travessia das Zonas Especiais de Conservação dos rios
+                            Lima e Minho em ponte/viaduto.</li>
+                        <li><strong>Património:</strong> 172 sítios inventariados na área de incidência e 79
+                            potenciais impactes negativos; prospeções sistemáticas num corredor de 200 m ainda por
+                            fazer após a fixação do traçado.</li>
+                        <li><strong>Território:</strong> corredores com 82% de solo rústico; afetação de Reserva
+                            Agrícola e Ecológica Nacional e do Aproveitamento Hidroagrícola de Sabariz-Cabanelas.
+                            Todos os PDM terão de ser alterados.</li>
+                        <li><strong>Clima e ar:</strong> impacte positivo de magnitude elevada na exploração, pela
+                            transferência de passageiros da rodovia e da aviação para a ferrovia, segundo o EIA.</li>
+                    </ul>
+                    <div class="lg-note" style="margin-top:8px;">Classificações do EIA do proponente, ainda em
+                        avaliação. Fonte: RNT, capítulo 5 (pp. 36–59).</div>
+                </div>
+
+                <div class="sb-section">
+                    <h6 class="dark-title">Medidas e próximos passos previstos</h6>
+                    <ul class="impact-list">
+                        <li>Barreiras acústicas e medidas antivibráteis junto a recetores sensíveis; restabelecimento
+                            de todas as vias intercetadas com passagens superiores, inferiores e caminhos
+                            paralelos.</li>
+                        <li>Plano de Gestão e Controlo de Espécies Exóticas Invasoras em toda a área expropriada e
+                            projeto de integração paisagística.</li>
+                        <li>Monitorização geotécnica dos túneis e prospeções arqueológicas sistemáticas após a
+                            fixação do traçado.</li>
+                        <li>Após aprovação ambiental do Estudo Prévio, medidas preventivas sobre o corredor de
+                            400 m selecionado: vários atos (loteamentos, demolições, derrube de árvores) passam a
+                            exigir parecer prévio vinculativo da IP.</li>
+                        <li>A ligação a Espanha faz-se pela Ponte Internacional do rio Minho, coordenada com a ADIF;
+                            a zona de separação de sistemas elétricos (25 kV em Portugal, 3 kV em Espanha) fica a
+                            norte da estação de Valença.</li>
+                    </ul>
+                    <div class="lg-note" style="margin-top:8px;">Fonte: RNT, capítulos 4.5 e 7 (pp. 33–35 e
+                        66–70).</div>
+                </div>
+
+                <div class="sb-section">
+                    <h6 class="dark-title">Números que divergem ou merecem atenção</h6>
+                    <ul class="impact-list">
+                        <li><strong>Famílias afetadas:</strong> a conclusão do RNT refere «mais de 106 famílias
+                            afetadas»; somando o Quadro 10, o corredor mais favorável afeta 105 habitações e a
+                            Solução A completa 103. O RNT não explica a diferença.</li>
+                        <li><strong>Quadro 14 (Trecho 4):</strong> o cabeçalho indica «B6» nas duas colunas; pela
+                            ordem das alternativas, a primeira coluna é a A6.</li>
+                        <li><strong>Quadros de túneis:</strong> alguns túneis estão agrupados no trecho errado
+                            (por exemplo, o túnel do Alto das Minas, ao km 35+924, aparece no Trecho 2 da
+                            Solução A) e o SIG inclui um «Túnel de Brandara» que não consta do Quadro 5.</li>
+                        <li><strong>Extensões:</strong> os eixos no SIG oficial medem 66,584 km (A) e 65,283 km
+                            (B), cerca de 30 m abaixo dos valores do RNT — diferença de medição, registada aqui em
+                            vez de escondida.</li>
+                    </ul>
+                    <div class="lg-note" style="margin-top:8px;">Nesta página usam-se os valores do RNT em
+                        consulta pública; as somas e medições do site estão assinaladas como cálculos do site.</div>
+                </div>
+
+                <div class="sb-section">
+                    <h6 class="dark-title">Camadas do mapa</h6>
+                    <div class="layer-row">
+                        <input type="checkbox" id="ly-favoravel" checked
+                            onchange="toggleLayer('favoravel', this.checked)">
+                        <span class="swatch" style="background:#2F5233"></span>
+                        <label for="ly-favoravel">Corredor mais favorável (B1+A2+A3+A4+A5+B6)</label>
+                    </div>
+                    <div class="layer-row">
+                        <input type="checkbox" id="ly-eixoA" checked onchange="toggleLayer('eixoA', this.checked)">
+                        <span class="swatch" style="background:#C4432A"></span>
+                        <label for="ly-eixoA">Solução A (66,6 km)</label>
+                    </div>
+                    <div class="layer-row">
+                        <input type="checkbox" id="ly-eixoB" checked onchange="toggleLayer('eixoB', this.checked)">
+                        <span class="swatch" style="background:#2456A6"></span>
+                        <label for="ly-eixoB">Solução B (65,3 km)</label>
+                    </div>
+                    <div class="layer-row">
+                        <input type="checkbox" id="ly-estacoes" checked
+                            onchange="toggleLayer('estacoes', this.checked)">
+                        <span class="swatch" style="background:#D9A441"></span>
+                        <label for="ly-estacoes">Estações novas (Braga, Ponte de Lima, Valença)</label>
+                    </div>
+                    <div class="layer-row">
+                        <input type="checkbox" id="ly-oaeA" onchange="toggleLayer('oaeA', this.checked)">
+                        <span class="swatch" style="background:#C4432A"></span>
+                        <label for="ly-oaeA">Túneis e pontes da Solução A</label>
+                    </div>
+                    <div class="layer-row">
+                        <input type="checkbox" id="ly-oaeB" onchange="toggleLayer('oaeB', this.checked)">
+                        <span class="swatch" style="background:#2456A6"></span>
+                        <label for="ly-oaeB">Túneis e pontes da Solução B</label>
+                    </div>
+                    <div class="layer-row">
+                        <input type="checkbox" id="ly-barreirasA" onchange="toggleLayer('barreirasA', this.checked)">
+                        <span class="swatch" style="background:#7B5EA3"></span>
+                        <label for="ly-barreirasA">Barreiras acústicas (Solução A)</label>
+                    </div>
+                    <div class="layer-row">
+                        <input type="checkbox" id="ly-barreirasB" onchange="toggleLayer('barreirasB', this.checked)">
+                        <span class="swatch" style="background:#7B5EA3"></span>
+                        <label for="ly-barreirasB">Barreiras acústicas (Solução B)</label>
+                    </div>
+                    <div class="layer-row">
+                        <input type="checkbox" id="ly-buffer" onchange="toggleLayer('buffer', this.checked)">
+                        <span class="swatch" style="background:#5B7C99"></span>
+                        <label for="ly-buffer">Corredores de estudo de 400 m</label>
+                    </div>
+                    <div class="map-accuracy-note"><strong>Precisão cartográfica:</strong> eixos oficiais do
+                        Anexo 10 do EIA (EPSG:3763), convertidos para EPSG:4326 com simplificação de 2 m. Os
+                        pontos de estações, túneis e pontes são os rótulos oficiais do SIG, não os polígonos das
+                        obras. A ligação ao Ramal de Braga e os troços em Espanha não estão desenhados como
+                        eixos.</div>
+                </div>
+
+                <div class="sb-section">
+                    <h6 class="dark-title">Elemento selecionado</h6>
+                    <div id="infopanel" aria-live="polite">
+                        <p class="empty">Seleciona um elemento no mapa para ver mais informação.</p>
+                    </div>
+                </div>
+
+                <div class="sb-section">
+                    <h6 class="dark-title">Fontes oficiais</h6>
+                    <div class="source-links">
+                        <a href="https://participa.pt/pt/consulta/linha-ferroviaria-de-alta-velocidade-porto-valenca-vigo-pf224-lote-1b-braga-valenca"
+                            target="_blank" rel="noopener">Consulta no Participa (documentos do EIA)</a>
+                        <a href="https://siaia.apambiente.pt/ProcessoAIA/Detalhes/3964" target="_blank"
+                            rel="noopener">Processo AIA 3964 no SIAIA</a>
+                    </div>
+                    <div class="lg-note" style="margin-top:8px;">Documentos usados: Resumo Não Técnico
+                        (PF224B_AMB.EP.10.01.01-RNT-02) e Anexo 10 (Ficheiros SIG e KMZ), descarregados da
+                        consulta do Participa em 23/12/2026. A ficha do SIAIA confirma o processo, proponente e
+                        concelhos, mas não mostra datas de consulta nem decisão; as datas vêm do Participa e do
+                        edital da APA (S072223-202612). O relatório síntese e os restantes anexos não foram lidos
+                        integralmente.</div>
+                </div>
+
+                <div id="resizeHandle"></div>
+                <div class="sb-section sidebar-navigation">
+                    <a href="index.html" class="sidebar-link">← Voltar aos projetos</a>
+                    <a href="limitacoes-lav-porto-vigo.html" class="sidebar-link">Limitações do projeto</a>
+                </div>
+            </aside>
+
+            <div id="mapWrap">
+                <div id="map" role="region"
+                    aria-label="Mapa interativo: Linha de Alta Velocidade Porto-Valença-Vigo, Lote 1B Braga/Valença, soluções A e B e corredor mais favorável">
+                </div>
+                <div id="modeBadge" title="Consulta pública do EIA aberta até 25 de janeiro de 2027">
+                    <span class="sw" id="modeBadgeDot"></span>
+                    <span id="modeBadgeLabel">Consulta aberta até 25/01/2027</span>
+                </div>
+                <button type="button" id="basemapToggle" onclick="toggleBasemap()">
+                    <span class="sw" id="basemapDot"></span>
+                    <span id="basemapLabel">Ver mapa base</span>
+                </button>
+            </div>
+        </div>
+    </main>
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+        integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin="anonymous"></script>
+    <script src="assets/js/map-performance.js"></script>
+    <script src="assets/js/lav-porto-vigo-geometry.js"></script>
+    <script src="assets/js/lav-porto-vigo.js"></script>
+    <script src="assets/js/scripts.js"></script>
+</body>
+
+</html>
