@@ -267,6 +267,21 @@ a:hover {
     text-transform: uppercase;
 }
 
+/* Na secção de projetos, o kicker em caixa normal, sem maiúsculas espaçadas */
+.process-heading .section-kicker {
+    margin-bottom: .4rem;
+    font-size: .92rem;
+    font-weight: 600;
+    letter-spacing: normal;
+    text-transform: none;
+}
+
+/* Título da secção de projetos um pouco mais contido que o h2 global */
+.process-heading .content-title {
+    font-size: 2.25rem;
+    letter-spacing: -.01em;
+}
+
 .process-intro {
     max-width: 46rem;
     margin-top: .8rem;
@@ -284,10 +299,10 @@ a:hover {
 .category-filter {
     display: inline-flex;
     align-items: center;
-    gap: .55rem;
-    padding: .65rem .9rem;
+    gap: .4rem;
+    padding: .55rem .8rem;
     border: 1px solid var(--line);
-    border-radius: 999px;
+    border-radius: .25rem;
     background: transparent;
     color: var(--ink);
     font: inherit;
@@ -309,18 +324,13 @@ a:hover {
 }
 
 .category-filter span {
-    display: grid;
-    min-width: 1.4rem;
-    min-height: 1.4rem;
-    place-items: center;
-    border-radius: 50%;
-    background: rgba(255, 255, 255, .18);
-    font-size: .72rem;
-    font-weight: 700;
+    color: var(--ink-soft);
+    font-size: .8rem;
+    font-weight: 600;
 }
 
-.category-filter:not(.is-active) span {
-    background: var(--paper-deep);
+.category-filter.is-active span {
+    color: rgba(255, 255, 255, .78);
 }
 
 .filter-result {
@@ -340,12 +350,11 @@ a:hover {
 
 .process-card {
     background: var(--paper);
-    backdrop-filter: blur(10px);
-    border-radius: var(--border-radius);
-    border: 1px solid var(--ink-soft);
+    border-radius: .375rem;
+    border: 1px solid var(--line);
     padding: 1.5rem 1rem;
     text-align: left;
-    transition: var(--transition-transform);
+    transition: background-color .2s ease, border-color .2s ease;
 }
 
 .pcb-top {
@@ -365,59 +374,38 @@ a:hover {
 }
 
 .main-section .type {
-    display: inline-flex;
-    align-items: center;
-    min-height: 1.75rem;
-    padding: .28rem .65rem;
-    border: 1px solid transparent;
-    border-radius: 999px;
-    font-size: 0.8rem;
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 0.06em;
+    font-size: .85rem;
+    font-weight: 600;
     white-space: nowrap;
 }
 
 .main-section .phase {
     color: var(--ink-soft);
-    font-family: var(--ff-mono);
-    font-size: .72rem;
+    font-size: .82rem;
     white-space: nowrap;
 }
 
 .grid > a[data-category="eolica"] .type {
-    border-color: #47765b;
-    background: #dbe9de;
     color: #23472f;
 }
 
 .grid > a[data-category="solar"] .type {
-    border-color: #b88920;
-    background: #f5e8bd;
     color: #6d4d08;
 }
 
 .grid > a[data-category="hibrido"] .type {
-    border-color: #75578c;
-    background: #eadff0;
     color: #4d3261;
 }
 
 .grid > a[data-category="armazenamento"] .type {
-    border-color: #4a7480;
-    background: #dcebed;
     color: #274e58;
 }
 
 .grid > a[data-category="industria"] .type {
-    border-color: #9a603d;
-    background: #f0dfd2;
     color: #65391f;
 }
 
 .grid > a[data-category="hidricos"] .type {
-    border-color: #28708a;
-    background: #dbeef4;
     color: #17495d;
 }
 
@@ -428,6 +416,8 @@ a:hover {
 
 .date-badge {
     flex-shrink: 0;
+    color: var(--ink-soft);
+    font-size: .82rem;
     white-space: nowrap;
 }
 
@@ -440,13 +430,14 @@ a:hover {
 }
 
 .process-title {
-    font-size: 1.25rem;
+    font-size: 1.15rem;
     font-weight: 600;
     margin-bottom: 0.75rem;
 }
 
 .process-card:hover {
     background: var(--paper-deep);
+    border-color: var(--ink-soft);
     color: var(--ink);
 }
 
@@ -2109,6 +2100,10 @@ body.resizing #map {
 
     .main-section {
         padding: 3rem var(--content-padding-mobile);
+    }
+
+    .process-heading .content-title {
+        font-size: 1.8rem;
     }
 
     .category-list {
