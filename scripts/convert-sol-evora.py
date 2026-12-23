@@ -11,6 +11,12 @@ into one feature per nucleus/layer; outlines are simplified with the
 tolerance recorded in each feature's properties so the map stays light.
 Areas and lengths in the properties are measured on the official
 EPSG:3763 geometry before simplification.
+
+The individual panel tables are also exported unsimplified to
+assets/data/sol-evora-mesas.json for close-zoom display: each table is a
+rectangle (2.38 x 37.66 m) stored as integer microdegrees
+[lon, lat, dlon2, dlat2, dlon3, dlat3, dlon4, dlat4], corners in the
+official ring order, so the file stays light without deforming tables.
 """
 import hashlib
 import json
@@ -103,17 +109,36 @@ with tempfile.TemporaryDirectory() as tmp:
         ("norte", "Núcleo Norte", "Central solar - núcleo norte"),
         ("este", "Núcleo Este", "Central solar - núcleo este"),
     ]
+    mesas = []
+    mesas_area_m2 = 0.0
+    mesas_by_nucleus = {}
     for slug, label, project2 in nuclei:
         add_feature(
             f"vedacao-{slug}", f"Vedação — {label}", LAYOUT,
             load(LAYOUT, "WHERE Legenda='Vedação' AND Projeto_2=? AND Notas<>'BESS'", (project2,)),
             simplify_m=2.0,
         )
+        tables = load(LAYOUT, "WHERE Legenda='Módulos fotovoltaicos' AND Projeto_2=?", (project2,))
         add_feature(
             f"modulos-{slug}", f"Blocos de módulos (derivado) — {label}", LAYOUT,
-            load(LAYOUT, "WHERE Legenda='Módulos fotovoltaicos' AND Projeto_2=?", (project2,)),
-            simplify_m=2.0, closing_m=5.0,
+            tables, simplify_m=2.0, closing_m=5.0,
         )
+        mesas_by_nucleus[slug] = len(tables)
+        for table in tables:
+            parts = list(table.geoms) if table.geom_type == "MultiPolygon" else [table]
+            assert len(parts) == 1 and not parts[0].interiors, slug
+            corners = list(parts[0].exterior.coords)
+            assert len(corners) == 5 and corners[0] == corners[-1], slug
+            mesas_area_m2 += table.area
+            micro = []
+            for x, y in corners[:4]:
+                lon, lat = TO_WGS84.transform(x, y)
+                micro.append((round(lon * 1e6), round(lat * 1e6)))
+            row = [micro[0][0], micro[0][1]]
+            for lon_e6, lat_e6 in micro[1:]:
+                row += [lon_e6 - micro[0][0], lat_e6 - micro[0][1]]
+            mesas.append(row)
+    print("mesas", len(mesas), mesas_by_nucleus, f"{mesas_area_m2 / 10000:.4f} ha")
 
     add_feature("vedacao-bess", "Vedação — Núcleo BESS", LAYOUT,
                 load(LAYOUT, "WHERE Legenda='Vedação' AND Notas='BESS'"), simplify_m=1.0)
@@ -167,6 +192,20 @@ with tempfile.TemporaryDirectory() as tmp:
                 load("AE_251001"), simplify_m=10.0)
     connection.close()
 
+mesas_payload = json.dumps({
+    "count": len(mesas),
+    "area_ha_epsg3763": round(mesas_area_m2 / 10000, 4),
+    "count_by_nucleus": mesas_by_nucleus,
+    "source_table": LAYOUT,
+    "source_filter": "Legenda='Módulos fotovoltaicos'",
+    "encoding": ("Each mesa: [lon, lat, dlon2, dlat2, dlon3, dlat3, dlon4, dlat4] "
+                 "in integer microdegrees (EPSG:4326); corners in official ring "
+                 "order, unsimplified, rounded to 1e-6 degrees."),
+    "mesas": mesas,
+}, ensure_ascii=False, separators=(",", ":"))
+(ROOT / "assets/data/sol-evora-mesas.json").write_text(mesas_payload + "\n", encoding="utf-8")
+print("mesas json bytes", len(mesas_payload))
+
 collection = {"type": "FeatureCollection", "features": features}
 payload = json.dumps(collection, ensure_ascii=False, separators=(",", ":"))
 (ROOT / "assets/data/sol-evora.geojson").write_text(payload + "\n", encoding="utf-8")
@@ -184,9 +223,15 @@ metadata = {
     "source_crs": "EPSG:3763",
     "output_crs": "EPSG:4326",
     "coordinate_rounding_decimals": 6,
-    "note": ("Panel tables and other repeated elements dissolved per nucleus/layer; "
-             "outline simplification tolerance recorded per feature. Areas/lengths "
-             "measured on official EPSG:3763 geometry before simplification. "
+    "panel_tables_file": "assets/data/sol-evora-mesas.json",
+    "panel_tables_count": len(mesas),
+    "panel_tables_area_ha_epsg3763": round(mesas_area_m2 / 10000, 4),
+    "panel_tables_count_by_nucleus": mesas_by_nucleus,
+    "note": ("Panel tables dissolved per nucleus/layer into a derived envelope "
+             "for far zoom, and exported individually, unsimplified, in "
+             "sol-evora-mesas.json for close zoom. Outline simplification "
+             "tolerance recorded per feature. Areas/lengths measured on "
+             "official EPSG:3763 geometry before simplification. "
              "Fence polygons total 912.26 ha, matching the 912.25 ha in the "
              "non-technical summary (RNT, Tabela 3.1 and section 3.2.1)."),
 }

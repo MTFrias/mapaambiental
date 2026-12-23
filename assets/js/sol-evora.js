@@ -6,7 +6,9 @@
    Os blocos de módulos são geometria derivada: união das 25 090 mesas
    oficiais com fecho morfológico de 5 m, pelo que incluem o espaçamento
    entre filas; a área das mesas em si é 225,33 ha (medição do site sobre
-   o GeoPackage oficial). */
+   o GeoPackage oficial). Ao aproximar (zoom >= 15), o mapa carrega
+   assets/data/sol-evora-mesas.json e desenha as mesas individuais
+   oficiais, sem simplificação, apenas as da área visível. */
 const geometryById = Object.fromEntries(
   SOL_EVORA_GEOMETRY.features.map(feature => [feature.id, feature])
 );
@@ -48,6 +50,7 @@ function setInfo(html) { document.getElementById('infopanel').innerHTML = html; 
 const layers = {
   vedacao: L.layerGroup(),
   modulos: L.layerGroup(),
+  mesas: L.layerGroup(),
   desmatacao: L.layerGroup(),
   bess: L.layerGroup(),
   subestacoes: L.layerGroup(),
@@ -62,7 +65,9 @@ const layers = {
 
 function toggleLayer(name, visible) {
   if (!layers[name]) return;
+  if (name === 'mesas') { mesasEnabled = visible; updateMesas(); return; }
   if (visible) layers[name].addTo(map); else map.removeLayer(layers[name]);
+  if (name === 'modulos') updateMesas();
 }
 
 const SRC_RNT = 'Fonte: Resumo Não Técnico do EIA da CSF Sol de Évora (W24.038, Volume 2, 11/11/2026)';
@@ -100,6 +105,7 @@ const nuclei = [
   { slug: 'este', name: 'Núcleo Este', area: '295,01 ha', power: '159,54 MWp',
     note: 'Núcleo mais distante, a sudeste; acolhe a Subestação da Morgada e insere-se na IBA Planície de Évora, segundo o EIA.' }
 ];
+const envelopePolygons = [];
 nuclei.forEach(nucleus => {
   addPolygon(`vedacao-${nucleus.slug}`, 'vedacao',
     { color: '#D9A441', weight: 2, fillColor: '#D9A441', fillOpacity: .10 },
@@ -110,15 +116,15 @@ nuclei.forEach(nucleus => {
        <div class="fact"><span class="k">Central completa</span><span class="v">912,25 ha · 481,226 MWp · 702 520 módulos</span></div>`,
       nucleus.note,
       `${SRC_RNT}, secção 3.2.1 (p. 11). ${SRC_GIS}`));
-  addPolygon(`modulos-${nucleus.slug}`, 'modulos',
+  envelopePolygons.push(addPolygon(`modulos-${nucleus.slug}`, 'modulos',
     { color: '#2F5233', weight: 1, fillColor: '#2F5233', fillOpacity: .45 },
     `<b>Blocos de módulos — ${nucleus.name}</b><br>Envelope derivado das mesas oficiais`,
     panelHtml('Geometria derivada pelo site', `Blocos de módulos — ${nucleus.name}`,
       `<div class="fact"><span class="k">Potência do núcleo</span><span class="v">${nucleus.power}</span></div>
        <div class="fact"><span class="k">Módulos (central completa)</span><span class="v">702 520, de 685 Wp</span></div>
        <div class="fact"><span class="k">Área das mesas (medição do site)</span><span class="v">225,33 ha no conjunto dos três núcleos</span></div>`,
-      'Os blocos desenhados são o envelope das 25 090 mesas oficiais unidas com fecho de 5 m: incluem o espaçamento entre filas e não são a área ocupada pelos painéis.',
-      `${SRC_RNT}, secções 3.1 e 3.2.1 (pp. 7 e 11). ${SRC_GIS}`));
+      'Com o mapa afastado, os blocos são o envelope das 25 090 mesas oficiais unidas com fecho de 5 m: incluem o espaçamento entre filas. Ao aproximar, o mapa desenha as mesas individuais oficiais (camada «Mesas dos painéis»).',
+      `${SRC_RNT}, secções 3.1 e 3.2.1 (pp. 7 e 11). ${SRC_GIS}`)));
 });
 
 /* ---------- ÁREA DE DESMATAÇÃO E ÁREA DE ESTUDO ---------- */
@@ -260,6 +266,88 @@ addPolygon('estaleiros', 'estaleiros',
      <div class="fact"><span class="k">Duração da obra</span><span class="v">cerca de 24 meses; até 600 trabalhadores em simultâneo (estimativa majorada de 720)</span></div>`,
     'Ocupação temporária durante a construção, com recuperação das áreas após a desmobilização, segundo o EIA.',
     `${SRC_RNT}, secções 3.3.1 e mão de obra (pp. 16 e 26–27). ${SRC_GIS}`));
+
+/* ---------- MESAS INDIVIDUAIS (GEOMETRIA OFICIAL, AO APROXIMAR) ---------- */
+const MESAS_MIN_ZOOM = 15;
+let mesasEnabled = true;
+let mesasData = null;      // decoded rows with bbox, after lazy load
+let mesasLoading = false;
+let mesasLayer = null;
+
+function decodeMesas(payload) {
+  return payload.mesas.map(row => {
+    const corners = [[row[1] / 1e6, row[0] / 1e6]];
+    for (let i = 2; i < 8; i += 2) {
+      corners.push([(row[1] + row[i + 1]) / 1e6, (row[0] + row[i]) / 1e6]);
+    }
+    const lats = corners.map(c => c[0]), lons = corners.map(c => c[1]);
+    return { corners, south: Math.min(...lats), north: Math.max(...lats),
+             west: Math.min(...lons), east: Math.max(...lons) };
+  });
+}
+
+function loadMesas() {
+  if (mesasData || mesasLoading) return;
+  mesasLoading = true;
+  const embedded = window.SOL_EVORA_MESAS_DATA;
+  const request = embedded ? Promise.resolve(embedded)
+    : fetch('assets/data/sol-evora-mesas.json').then(r => {
+        if (!r.ok) throw new Error(`HTTP ${r.status}`);
+        return r.json();
+      });
+  request.then(payload => {
+    mesasData = decodeMesas(payload);
+    mesasLoading = false;
+    updateMesas();
+  }).catch(() => {
+    mesasLoading = false;
+    setInfo(panelHtml('Geometria oficial do EIA', 'Mesas dos painéis',
+      '<div class="fact"><span class="k">Mesas no projeto</span><span class="v">25 090</span></div>',
+      'Não foi possível carregar o ficheiro das mesas individuais; o mapa continua a mostrar os blocos de módulos (envelope derivado).',
+      SRC_GIS));
+  });
+}
+
+function setEnvelopeFaded(faded) {
+  envelopePolygons.forEach(polygon => {
+    if (polygon) polygon.setStyle({ fillOpacity: faded ? .07 : .45, opacity: faded ? .35 : 1 });
+  });
+}
+
+function updateMesas() {
+  const show = mesasEnabled && map.getZoom() >= MESAS_MIN_ZOOM;
+  if (!show) {
+    if (map.hasLayer(layers.mesas)) map.removeLayer(layers.mesas);
+    setEnvelopeFaded(false);
+    return;
+  }
+  if (!mesasData) { loadMesas(); return; }
+  const bounds = map.getBounds().pad(0.15);
+  const rings = mesasData
+    .filter(m => m.north >= bounds.getSouth() && m.south <= bounds.getNorth()
+              && m.east >= bounds.getWest() && m.west <= bounds.getEast())
+    .map(m => m.corners);
+  layers.mesas.clearLayers();
+  mesasLayer = L.polygon(rings, {
+    color: '#1E3A24', weight: .6, fillColor: '#2F5233', fillOpacity: .75
+  });
+  mesasLayer.bindPopup(
+    '<b>Mesas dos painéis</b><br>Geometria oficial do EIA, mesa a mesa',
+    { maxWidth: 260 });
+  mesasLayer.on('click', () => setInfo(panelHtml('Geometria oficial do EIA',
+    'Mesas dos painéis (25 090)',
+    `<div class="fact"><span class="k">Mesas desenhadas</span><span class="v">25 090 nos três núcleos (12 441 + 4 331 + 8 318)</span></div>
+     <div class="fact"><span class="k">Dimensão de cada mesa</span><span class="v">2,38 × 37,66 m no SIG oficial</span></div>
+     <div class="fact"><span class="k">Área total das mesas</span><span class="v">225,33 ha (medição do site sobre o GeoPackage)</span></div>
+     <div class="fact"><span class="k">Módulos</span><span class="v">702 520, de 685 Wp</span></div>`,
+    'Cada retângulo é uma mesa oficial do GeoPackage do EIA, sem simplificação. Com o mapa afastado, a mesma área aparece como blocos (envelope derivado, que inclui o espaçamento entre filas).',
+    `${SRC_RNT}, secções 3.1 e 3.2.1 (pp. 7 e 11). ${SRC_GIS}`)));
+  mesasLayer.addTo(layers.mesas);
+  if (!map.hasLayer(layers.mesas)) layers.mesas.addTo(map);
+  setEnvelopeFaded(map.hasLayer(layers.modulos));
+}
+
+map.on('zoomend moveend', updateMesas);
 
 /* Enquadra o mapa com os três núcleos e as linhas */
 const boundsFeatures = ['vedacao-central', 'vedacao-norte', 'vedacao-este', 'subestacao-divor']

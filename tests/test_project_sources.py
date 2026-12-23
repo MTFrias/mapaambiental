@@ -119,6 +119,23 @@ class ProjectSources(unittest.TestCase):
         provenance=json.loads((ROOT/'assets/data/sol-evora-provenance.json').read_text())
         self.assertEqual(provenance['source_crs'],'EPSG:3763')
         self.assertEqual(len(provenance['archive_sha256']),64)
+        # Individual official panel tables, drawn at close zoom.
+        mesas=json.loads((ROOT/'assets/data/sol-evora-mesas.json').read_text())
+        self.assertEqual(mesas['count'],25090)
+        self.assertEqual(len(mesas['mesas']),25090)
+        self.assertEqual(mesas['count_by_nucleus'],
+                         {'central':12441,'norte':4331,'este':8318})
+        self.assertAlmostEqual(mesas['area_ha_epsg3763'],225.33,places=2)
+        self.assertEqual(provenance['panel_tables_count'],25090)
+        for row in mesas['mesas']:
+            self.assertEqual(len(row),8)
+            corners=[(row[0]/1e6,row[1]/1e6)]+[
+                ((row[0]+row[i])/1e6,(row[1]+row[i+1])/1e6) for i in (2,4,6)]
+            for lon,lat in corners:
+                self.assertTrue(-8<lon<-7.5 and 38.4<lat<38.9)
+        page_js=(ROOT/'assets/js/sol-evora.js').read_text()
+        self.assertIn('assets/data/sol-evora-mesas.json',page_js)
+        self.assertIn("toggleLayer('mesas'",(ROOT/'projeto-sol-evora.html').read_text())
 
     def test_boavista_has_no_invented_geometry(self):
         page=Page('projeto-boavista.html')
