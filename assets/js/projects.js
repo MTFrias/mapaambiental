@@ -885,9 +885,13 @@ function popupTurbine(name, isExcluded){
    já que o erro do modelo bruto não era constante (era maior em recetores mais
    distantes, sinal de que a nossa curva de atenuação com a distância é demasiado
    acentuada face ao modelo real). A regressão deu:
-      erro(d) ≈ 8,26 + 0,00699 × d   (d em metros, erro em dB)
+      erro(d) ≈ 9,22 + 0,00499 × d   (d em metros, erro em dB)
    Aplicada aos 29 recetores previstos pelo CNOSSOS, esta calibração por distância reduz o desvio
-   padrão do erro para cerca de 0,96 dB, e o erro máximo para cerca de 2,25 dB.
+   padrão do erro para cerca de 0,96 dB, e o erro máximo para cerca de 2,24 dB.
+   (Valores recalculados em 23/12/2026 a partir dos dados embebidos neste
+   ficheiro: regressão 9,21 + 0,00499·d sobre os 29 recetores, o que confirma
+   as constantes CALIBRATION_A/B abaixo; um comentário anterior indicava
+   8,26 + 0,00699·d, que não corresponde aos dados.)
    É uma melhoria real e testada, mas continua a ser um modelo simplificado
    calibrado com 29 pontos de uma área específica: pode não generalizar da mesma
    forma para zonas muito diferentes em termos de terreno. Não é o modelo
