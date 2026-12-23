@@ -121,13 +121,36 @@ function ensureConsentStyles() {
     #cookieBanner .cookie-action:hover{background:#e4ebe1}
     #cookieBanner .cookie-action.accept{background:#2f5233;color:#fff}
     @media(max-width:600px){#cookieBanner{right:12px;bottom:12px;width:calc(100vw - 24px);padding:16px}}
+    #cookiePreferencesButton{position:fixed;z-index:9999;left:12px;bottom:calc(12px + env(safe-area-inset-bottom, 0px));padding:6px 10px;border:1px solid #c9d2c6;border-radius:3px;background:rgba(255,255,255,.94);color:#2f5233;font:600 11px 'IBM Plex Mono',monospace;cursor:pointer;box-shadow:0 2px 10px rgba(28,43,34,.15)}
+    #cookiePreferencesButton:hover{background:#e4ebe1}
+    #cookiePreferencesButton:focus-visible,#cookieBanner .cookie-action:focus-visible{outline:3px solid #A8501F;outline-offset:2px}
   `;
   document.head.appendChild(styles);
 }
 
 function ensureConsentControls() {
-  if (!document.getElementById('cookieBanner')) return;
   ensureConsentStyles();
+
+  // Fora da homepage não há banner no HTML: cria-se o mesmo, para a
+  // preferência poder ser definida e alterada em qualquer página.
+  if (!document.getElementById('cookieBanner')) {
+    const banner = document.createElement('section');
+    banner.id = 'cookieBanner';
+    banner.setAttribute('role', 'dialog');
+    banner.setAttribute('aria-modal', 'true');
+    banner.setAttribute('aria-labelledby', 'cookieTitle');
+    banner.setAttribute('aria-describedby', 'cookieText');
+    banner.hidden = true;
+    banner.innerHTML = `
+      <h2 id="cookieTitle">Medição de audiência</h2>
+      <p id="cookieText">Podemos usar Google Analytics e Microsoft Clarity para perceber, de forma agregada, como o
+          mapa é utilizado. A recusa não altera o acesso a qualquer conteúdo.</p>
+      <div class="cookie-actions">
+          <button id="cookieReject" class="cookie-action" type="button">Recusar</button>
+          <button id="cookieAccept" class="cookie-action accept" type="button">Aceitar</button>
+      </div>`;
+    document.body.appendChild(banner);
+  }
 
   const rejectButton = document.getElementById('cookieReject');
   if (rejectButton && !rejectButton.hasAttribute('onclick')) {
@@ -138,6 +161,16 @@ function ensureConsentControls() {
     acceptButton.addEventListener('click', () => setCookieConsent('accepted'));
   }
 
+  // Botão discreto de gestão, só onde a página não tem já um (homepage).
+  if (!document.querySelector('.cookie-settings') && !document.getElementById('cookiePreferencesButton')) {
+    const preferencesButton = document.createElement('button');
+    preferencesButton.id = 'cookiePreferencesButton';
+    preferencesButton.type = 'button';
+    preferencesButton.textContent = 'Cookies';
+    preferencesButton.setAttribute('aria-label', 'Gerir preferências de cookies');
+    preferencesButton.addEventListener('click', openCookiePreferences);
+    document.body.appendChild(preferencesButton);
+  }
 }
 
 function setupProjectSidebar() {

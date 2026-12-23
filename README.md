@@ -154,18 +154,28 @@ O site é estático e não necessita de servidor aplicacional nem de base de dad
 ├── about.html                 # Apresentação do projeto
 ├── projeto*.html              # Mapas e informação de cada processo
 ├── limitacoes*.html           # Limitações e enquadramento de cada análise
+├── impactos-monteredondo.html # Impactos do Monte Redondo em linguagem simples
 ├── zaer.html                  # Mapa das ZAER
+├── sitemap.xml                # URLs canónicos para motores de busca
+├── docs/                      # Notas de verificação de fontes por projeto
+├── scripts/                   # Conversões geográficas reproduzíveis (Penedo)
+├── tests/                     # Testes (unittest) de fontes, páginas e geometria
 └── assets/
     ├── css/style.css          # Estilos partilhados
-    ├── images/                # Imagens e sobreposições cartográficas
+    ├── data/                  # Geometria oficial convertida e proveniência (Penedo)
+    ├── images/                # Imagens do site
     └── js/
         ├── scripts.js         # Funcionalidades comuns e consentimento
+        ├── map-performance.js # Defaults de tiles do Leaflet
+        ├── project-overview.js# Motor das páginas esquemáticas (PROJECT_MAP)
         └── *.js               # Dados e lógica dos mapas individuais
 ```
 
+Os endereços antigos `home.html`, `projetobigbatt.html`, `projetocereiro.html` e `projetoguarda.html` são apenas redirecionamentos para as páginas canónicas.
+
 ## Privacidade
 
-A medição de audiência é opcional. Google Analytics e Microsoft Clarity não são carregados antes de o visitante aceitar a analítica. A preferência é definida e pode ser alterada na secção **Privacidade e medição de audiência** da página inicial, sendo depois respeitada em todo o site.
+A medição de audiência é opcional. Google Analytics e Microsoft Clarity não são carregados antes de o visitante aceitar a analítica. A preferência pode ser definida e alterada na secção **Privacidade e medição de audiência** da página inicial ou no botão «Cookies» das restantes páginas, sendo depois respeitada em todo o site. Abrir um mapa faz ainda pedidos necessários à CDN do Leaflet (unpkg.com) e aos fornecedores de mapas base (Esri, CARTO e OpenStreetMap); a página das ZAER carrega tipos de letra do Google Fonts e a ferramenta de linha de vista do Paiva só consulta a API Open-Meteo após clique explícito.
 
 ## Limitações
 
