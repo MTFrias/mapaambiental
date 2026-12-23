@@ -360,7 +360,7 @@ a:hover {
 /* Ilustração decorativa de painéis nos cards solares; os restantes cards
    reservam a mesma altura para o conteúdo ficar alinhado na grelha. */
 .card-illustration {
-    height: 3.25rem;
+    height: 4.5rem;
     margin-bottom: 1rem;
     border: 1px solid var(--line);
     border-radius: .25rem;
@@ -374,8 +374,8 @@ a:hover {
     height: 100%;
 }
 
-.grid > a:not([data-category="solar"]) .process-card {
-    padding-top: calc(1.5rem + 3.25rem + 1rem + 2px);
+.grid > a:not([data-category="solar"]):not([data-category="hibrido"]) .process-card {
+    padding-top: calc(1.5rem + 4.5rem + 1rem + 2px);
 }
 
 .pcb-top {
