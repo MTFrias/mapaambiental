@@ -34,7 +34,7 @@ class ProjectSources(unittest.TestCase):
         self.assertEqual(json.loads(js.split('const PENEDO_GEOMETRY = ',1)[1].strip().rstrip(';')),data)
 
     def test_navigation_and_local_assets(self):
-        for filename in ['index.html','projetopenedo.html','limitacoes-penedo.html','projeto-boavista.html','projeto-cibele.html','limitacoes-cibele.html']:
+        for filename in ['index.html','projetopenedo.html','limitacoes-penedo.html','projeto-boavista.html','projeto-cibele.html','limitacoes-cibele.html','projeto-lav-porto-vigo.html','limitacoes-lav-porto-vigo.html']:
             page=Page(filename)
             ids=[a['id'] for _,a in page.tags if a.get('id')]
             self.assertEqual(len(ids),len(set(ids)),filename)
@@ -45,20 +45,22 @@ class ProjectSources(unittest.TestCase):
                         self.assertTrue((ROOT/unquote(parsed.path)).exists(),(filename,value))
         page=Page('index.html')
         cards=[a for t,a in page.tags if t=='a' and a.get('data-category')]
-        self.assertEqual(len(cards),15)
+        self.assertEqual(len(cards),16)
         self.assertEqual(Counter(a['data-category'] for a in cards)['hidricos'],2)
         self.assertEqual(Counter(a['data-category'] for a in cards)['solar'],4)
         self.assertEqual(sum(a['href']=='projeto-sol-evora.html' for a in cards),1)
         self.assertEqual(sum(a['href']=='projeto-boavista.html' for a in cards),1)
         self.assertEqual(sum(a['href']=='projeto-cibele.html' for a in cards),1)
         self.assertEqual(Counter(a['data-category'] for a in cards)['hibrido'],2)
+        self.assertEqual(Counter(a['data-category'] for a in cards)['transportes'],1)
+        self.assertEqual(sum(a['href']=='projeto-lav-porto-vigo.html' for a in cards),1)
         xml=ElementTree.parse(ROOT/'sitemap.xml')
         self.assertIn('https://mapaambiental.com/projeto-boavista.html',[e.text for e in xml.iter()])
 
     def test_all_canonical_pages(self):
         stubs={'home.html','projetobigbatt.html','projetocereiro.html','projetoguarda.html'}
         canonical=sorted(p.name for p in ROOT.glob('*.html') if p.name not in stubs)
-        self.assertEqual(len(canonical),30)
+        self.assertEqual(len(canonical),32)
         for filename in canonical:
             page=Page(filename)
             html_attrs=[a for t,a in page.tags if t=='html']
@@ -175,5 +177,28 @@ class ProjectSources(unittest.TestCase):
             for f in by_layer['lineBuried']),3.329,places=3)
         js=(ROOT/'assets/js/cibele-geometry.js').read_text()
         self.assertEqual(json.loads(js.split('const CIBELE_GEOMETRY = ',1)[1].strip().rstrip(';')),data)
+
+    def test_lav_porto_vigo_geometry(self):
+        data=json.loads((ROOT/'assets/data/lav-porto-vigo.geojson').read_text())
+        by_id={f['id']:f for f in data['features']}
+        # Official axes measured in EPSG:3763 vs RNT chainages 66.616/65.314 km.
+        self.assertAlmostEqual(by_id['eixo-a']['properties']['length_km_epsg3763'],66.584,places=3)
+        self.assertAlmostEqual(by_id['eixo-b']['properties']['length_km_epsg3763'],65.283,places=3)
+        self.assertAlmostEqual(by_id['corredor-favoravel']['properties']['length_km_epsg3763'],66.0,places=1)
+        self.assertTrue(by_id['corredor-favoravel']['properties']['derived'])
+        layers=Counter(f['properties']['layer'] for f in data['features'])
+        self.assertEqual(layers['estacoes'],6)
+        self.assertEqual(layers['oaeA'],25)
+        self.assertEqual(layers['oaeB'],26)
+        for feature in data['features']:
+            g=shape(feature['geometry'])
+            self.assertTrue(g.is_valid,feature['id'])
+            x1,y1,x2,y2=g.bounds
+            self.assertTrue(-8.9<x1<=x2<-8.2 and 41.4<y1<=y2<42.1,feature['id'])
+        js=(ROOT/'assets/js/lav-porto-vigo-geometry.js').read_text()
+        self.assertEqual(json.loads(js.split('const LAV_PORTO_VIGO_GEOMETRY = ',1)[1].strip().rstrip(';')),data)
+        provenance=json.loads((ROOT/'assets/data/lav-porto-vigo-provenance.json').read_text())
+        self.assertEqual(provenance['source_crs'],'EPSG:3763')
+        self.assertEqual(len(provenance['archive_sha256']),64)
 
 if __name__=='__main__': unittest.main()

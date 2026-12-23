@@ -1,0 +1,10 @@
+{
+  "project": "Linha Ferroviária de Alta Velocidade Porto-Valença-Vigo (PF224 - Lote 1B Braga/Valença)",
+  "process": "AIA 3964",
+  "source_archive": "anexo10-sig-kmz.zip",
+  "archive_sha256": "5ab326ba4c84e51bc29932550a491602a8f65c6ed28fae9bfbd61d65f50e82b4",
+  "source_crs": "EPSG:3763",
+  "output_crs": "EPSG:4326",
+  "downloaded_from": "https://participa.pt/pt/consulta/linha-ferroviaria-de-alta-velocidade-porto-valenca-vigo-pf224-lote-1b-braga-valenca",
+  "notes": "Eixos principais das Soluções A e B (TRA-H-GTR_Eixo), estações e obras de arte dos rótulos oficiais, barreiras acústicas do anexo de ambiente sonoro e buffers de 400 m da área de estudo. O corredor mais favorável é uma composição do site de troços dos eixos oficiais cortados nas quilometragens do Quadro 2 do Resumo Não Técnico."
+}

@@ -53,6 +53,14 @@ Proposta solar entre Trancoso e Penedono, em hibridização com a Central Hidroe
 - Geometria oficial completa, sem simplificação; não representa a implantação dos painéis.
 - Alternativas de corredor para a linha elétrica de 400 kV até à Subestação de Armamar.
 
+### Linha de Alta Velocidade Porto–Valença–Vigo (Lote 1B Braga/Valença)
+
+Primeiro projeto de transportes do site: estudo prévio de cerca de 66 km entre Braga e Valença (AIA 3964), em consulta pública até 25/01/2027, com soluções A e B, quatro trechos e estações novas em Braga, Ponte de Lima e Valença.
+
+- Eixos oficiais das duas soluções e corredor globalmente mais favorável do EIA (B1+A2+A3+A4+A5+B6), composto pelo site a partir dos eixos oficiais.
+- Estações, túneis, pontes e barreiras acústicas do Anexo 10 (SIG/KMZ) do EIA.
+- Divergências internas do Resumo Não Técnico explicitadas (famílias afetadas, cabeçalho do Quadro 14, agrupamento de túneis).
+
 ### Parque Eólico de Cibele
 
 Projeto híbrido eólico+solar entre Cadaval, Rio Maior e Azambuja (AIA 3971), em consulta pública até 25/01/2027. Prevê 14 aerogeradores de 4,5 MW junto à central solar de Cibele em construção, partilhando a ligação à rede sem aumentar a injeção licenciada de 100 MVA.
@@ -174,11 +182,11 @@ O site é estático e não necessita de servidor aplicacional nem de base de dad
 ├── zaer.html                  # Mapa das ZAER
 ├── sitemap.xml                # URLs canónicos para motores de busca
 ├── docs/                      # Notas de verificação de fontes por projeto
-├── scripts/                   # Conversões geográficas reproduzíveis (Penedo, Sol de Évora)
+├── scripts/                   # Conversões geográficas reproduzíveis (Penedo, Sol de Évora, Cibele, LAV Porto–Vigo)
 ├── tests/                     # Testes (unittest) de fontes, páginas e geometria
 └── assets/
     ├── css/style.css          # Estilos partilhados
-    ├── data/                  # Geometria oficial convertida e proveniência (Penedo, Sol de Évora)
+    ├── data/                  # Geometria oficial convertida e proveniência (Penedo, Sol de Évora, Cibele, LAV Porto–Vigo)
     ├── images/                # Imagens do site
     └── js/
         ├── scripts.js         # Funcionalidades comuns e consentimento
