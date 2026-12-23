@@ -241,6 +241,8 @@ function setSimulationMode(mode){
   currentLw = mode === 'max' ? LW_MAX : LW_MIN;
   document.getElementById('modeBtnMin').classList.toggle('active', mode === 'min');
   document.getElementById('modeBtnMax').classList.toggle('active', mode === 'max');
+  document.getElementById('modeBtnMin').setAttribute('aria-pressed', String(mode === 'min'));
+  document.getElementById('modeBtnMax').setAttribute('aria-pressed', String(mode === 'max'));
   if(currentTurbine) drawPropagation(currentTurbine);
   if(lastClickedLatLng) testPoint(lastClickedLatLng, true);
 }

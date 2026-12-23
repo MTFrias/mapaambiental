@@ -5,10 +5,24 @@
     <meta name="referrer" content="strict-origin-when-cross-origin">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>Central Solar Fotovoltaica de Sophia | Mapa Ambiental</title>
+    <meta name="description" content="Mapa esquemático da Central Solar Fotovoltaica de Sophia, em Idanha-a-Nova e Penamacor, com ficha técnica e potenciais impactes do processo AIA 3800.">
+    <link rel="canonical" href="https://mapaambiental.com/projeto-sophia.html">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Mapa Ambiental">
+    <meta property="og:locale" content="pt_PT">
+    <meta property="og:title" content="Central Solar Fotovoltaica de Sophia | Mapa Ambiental">
+    <meta property="og:description" content="Mapa esquemático da Central Solar Fotovoltaica de Sophia, em Idanha-a-Nova e Penamacor, com ficha técnica e potenciais impactes do processo AIA 3800.">
+    <meta property="og:url" content="https://mapaambiental.com/projeto-sophia.html">
+    <meta property="og:image" content="https://mapaambiental.com/assets/images/hero-1600.webp">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Central Solar Fotovoltaica de Sophia | Mapa Ambiental">
+    <meta name="twitter:description" content="Mapa esquemático da Central Solar Fotovoltaica de Sophia, em Idanha-a-Nova e Penamacor, com ficha técnica e potenciais impactes do processo AIA 3800.">
+    <meta name="twitter:image" content="https://mapaambiental.com/assets/images/hero-1600.webp">
     <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="anonymous">
     <link rel="stylesheet" href="assets/css/style.css">
 </head>
 <body class="project-page">
+<h1 class="visually-hidden">Central Solar Fotovoltaica de Sophia</h1>
     <nav class="nav-content" aria-label="Navegação principal"><div class="menu-content"><a href="index.html" aria-label="Página principal"><h4 class="header-logo">Mapa Ambiental</h4></a><ul class="main-menu"><li><a href="about.html" class="menu-link">Sobre Nós</a></li></ul></div></nav>
     <main><div class="layout">
         <aside id="sidebar">
@@ -45,11 +59,11 @@
                 <div class="layer-row"><input type="checkbox" id="ly-ligacao" checked onchange="toggleOverviewLayer('ligacao', this.checked)"><span class="swatch" style="background:#a8501f"></span><label for="ly-ligacao">Ligação esquemática ao Fundão</label></div>
             </div>
             <div class="sb-section"><div class="map-accuracy-note"><strong>Precisão cartográfica:</strong> localização municipal indicativa. Para limites, núcleos e corredor oficial, consultar as peças desenhadas do processo AIA 3800.</div></div>
-            <div class="sb-section"><h6 class="dark-title">Elemento selecionado</h6><div id="infopanel"><p class="empty">Seleciona um marcador ou a ligação para consultar o respetivo enquadramento.</p></div></div>
+            <div class="sb-section"><h6 class="dark-title">Elemento selecionado</h6><div id="infopanel" aria-live="polite"><p class="empty">Seleciona um marcador ou a ligação para consultar o respetivo enquadramento.</p></div></div>
             <div class="sb-section"><h6 class="dark-title">Fontes oficiais</h6><div class="source-links"><a href="https://participa.pt/pt/consulta/central-solar-fotovoltaica-de-sophia-e-lmat-associadas-projeto-reformulado" target="_blank" rel="noopener">Consulta no Participa</a><a href="https://siaia.apambiente.pt/ProcessoAIA/Detalhes/3800" target="_blank" rel="noopener">Processo AIA 3800</a></div></div>
             <div id="resizeHandle"></div><div class="sb-section sidebar-navigation"><a href="index.html" class="sidebar-link">← Voltar aos projetos</a></div>
         </aside>
-        <div id="mapWrap"><div id="map"></div><div id="modeBadge"><span class="sw"></span><span>Consulta encerrada em 21/10/2026</span></div><button id="basemapToggle" type="button" onclick="toggleOverviewBasemap()"><span class="sw"></span><span id="basemapLabel">Ver satélite</span></button></div>
+        <div id="mapWrap"><div id="map" role="region" aria-label="Mapa interativo: Central Solar Fotovoltaica de Sophia"></div><div id="modeBadge"><span class="sw"></span><span>Consulta encerrada em 21/10/2026</span></div><button id="basemapToggle" type="button" onclick="toggleOverviewBasemap()"><span class="sw"></span><span id="basemapLabel">Ver satélite</span></button></div>
     </div></main>
     <script>window.PROJECT_MAP={center:[39.85,-7.25],zoom:9,layers:[{id:'municipios',label:'Território abrangido',color:'#d39b27',items:[{kind:'circle',coords:[39.9208,-7.2367],radius:11500,title:'Idanha-a-Nova',subtitle:'Um dos principais concelhos de implantação.',note:'Zona indicativa; não corresponde à área exata ocupada.'},{kind:'circle',coords:[40.1684,-7.1691],radius:9000,title:'Penamacor',subtitle:'Concelho abrangido pela central reformulada.',note:'Zona indicativa; não corresponde à área exata ocupada.'},{kind:'marker',coords:[40.1407,-7.5014],title:'Subestação do Fundão',subtitle:'Ponto de ligação previsto à rede elétrica.',note:'Localização indicativa do ponto de ligação.'}]},{id:'ligacao',label:'Ligação elétrica',color:'#a8501f',items:[{kind:'line',coords:[[39.98,-7.20],[40.03,-7.31],[40.1407,-7.5014]],title:'LMAT de 400 kV',subtitle:'Ligação esquemática da central à Subestação do Fundão.',note:'O projeto prevê duas alternativas de corredor, mas apenas uma linha será construída.'}]}]};</script>
     <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin="anonymous"></script><script src="assets/js/project-overview.js"></script><script src="assets/js/scripts.js"></script>

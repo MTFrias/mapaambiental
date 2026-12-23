@@ -214,6 +214,8 @@ function setSimulationMode(mode){
   simulationMode = mode;
   document.getElementById('modeBtnCnossos').classList.toggle('active', mode === 'cnossos');
   document.getElementById('modeBtnReal').classList.toggle('active', mode === 'real');
+  document.getElementById('modeBtnCnossos').setAttribute('aria-pressed', String(mode === 'cnossos'));
+  document.getElementById('modeBtnReal').setAttribute('aria-pressed', String(mode === 'real'));
   const note = document.getElementById('modeNote');
   const badgeLabel = document.getElementById('modeBadgeLabel');
   if(mode === 'real'){

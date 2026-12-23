@@ -6,6 +6,19 @@
     <meta name="referrer" content="strict-origin-when-cross-origin">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>Central Eólica da Fronteira | Mapa Ambiental</title>
+    <meta name="description" content="Mapa interativo da Central Eólica da Fronteira, em Miranda do Douro e Vimioso: área de estudo e corredores da ligação elétrica em fase de PDA.">
+    <link rel="canonical" href="https://mapaambiental.com/projeto-fronteira.html">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Mapa Ambiental">
+    <meta property="og:locale" content="pt_PT">
+    <meta property="og:title" content="Central Eólica da Fronteira | Mapa Ambiental">
+    <meta property="og:description" content="Mapa interativo da Central Eólica da Fronteira, em Miranda do Douro e Vimioso: área de estudo e corredores da ligação elétrica em fase de PDA.">
+    <meta property="og:url" content="https://mapaambiental.com/projeto-fronteira.html">
+    <meta property="og:image" content="https://mapaambiental.com/assets/images/hero-1600.webp">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Central Eólica da Fronteira | Mapa Ambiental">
+    <meta name="twitter:description" content="Mapa interativo da Central Eólica da Fronteira, em Miranda do Douro e Vimioso: área de estudo e corredores da ligação elétrica em fase de PDA.">
+    <meta name="twitter:image" content="https://mapaambiental.com/assets/images/hero-1600.webp">
 
     <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
         integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="anonymous">
@@ -13,10 +26,11 @@
 </head>
 
 <body class="project-page">
+<h1 class="visually-hidden">Central Eólica da Fronteira</h1>
 
-    <nav class="nav-content" aria-label="Main navigation">
+    <nav class="nav-content" aria-label="Navegação principal">
         <div class="menu-content">
-            <a href="index.html" aria-label="Main page">
+            <a href="index.html" aria-label="Página principal">
                 <h4 class="header-logo">Mapa Ambiental</h4>
             </a>
             <ul class="main-menu">
@@ -120,7 +134,7 @@
 
                 <div class="sb-section" style="flex:1; border-bottom:none;">
                     <h6 class="dark-title">Elemento selecionado</h6>
-                    <div id="infopanel">
+                    <div id="infopanel" aria-live="polite">
                         <p class="empty">Seleciona a área de estudo ou um dos corredores da linha elétrica para ver
                             mais informação sobre esse elemento.
                         </p>
@@ -139,15 +153,15 @@
             </aside>
 
             <div id="mapWrap">
-                <div id="map"></div>
+                <div id="map" role="region" aria-label="Mapa interativo: Central Eólica da Fronteira"></div>
                 <div id="modeBadge" title="Fase de Definição de Âmbito (PDA), anterior ao EIA">
                     <span class="sw" id="modeBadgeDot"></span>
                     <span id="modeBadgeLabel">Fase: Proposta de Definição do Âmbito (PDA)</span>
                 </div>
-                <div id="basemapToggle" onclick="toggleBasemap()">
+                <button type="button" id="basemapToggle" onclick="toggleBasemap()">
                     <span class="sw" id="basemapDot"></span>
                     <span id="basemapLabel">Ver mapa base</span>
-                </div>
+                </button>
             </div>
         </div>
     </main>

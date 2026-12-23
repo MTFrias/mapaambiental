@@ -6,6 +6,19 @@
     <meta name="referrer" content="strict-origin-when-cross-origin">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>Parque Eólico do Paiva | Mapa Ambiental</title>
+    <meta name="description" content="Mapa interativo do Parque Eólico do Paiva, entre Aguiar da Beira e Sátão: 45 aerogeradores, 29 recetores oficiais e modelo de ruído do EIA.">
+    <link rel="canonical" href="https://mapaambiental.com/projetopaiva.html">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Mapa Ambiental">
+    <meta property="og:locale" content="pt_PT">
+    <meta property="og:title" content="Parque Eólico do Paiva | Mapa Ambiental">
+    <meta property="og:description" content="Mapa interativo do Parque Eólico do Paiva, entre Aguiar da Beira e Sátão: 45 aerogeradores, 29 recetores oficiais e modelo de ruído do EIA.">
+    <meta property="og:url" content="https://mapaambiental.com/projetopaiva.html">
+    <meta property="og:image" content="https://mapaambiental.com/assets/images/hero-1600.webp">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Parque Eólico do Paiva | Mapa Ambiental">
+    <meta name="twitter:description" content="Mapa interativo do Parque Eólico do Paiva, entre Aguiar da Beira e Sátão: 45 aerogeradores, 29 recetores oficiais e modelo de ruído do EIA.">
+    <meta name="twitter:image" content="https://mapaambiental.com/assets/images/hero-1600.webp">
 
     <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
         integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="anonymous">
@@ -13,10 +26,11 @@
 </head>
 
 <body class="project-page">
+<h1 class="visually-hidden">Parque Eólico do Paiva</h1>
 
-    <nav class="nav-content" aria-label="Main navigation">
+    <nav class="nav-content" aria-label="Navegação principal">
         <div class="menu-content">
-            <a href="index.html" aria-label="Main page">
+            <a href="index.html" aria-label="Página principal">
                 <h4 class="header-logo">Mapa Ambiental</h4>
             </a>
             <ul class="main-menu">
@@ -33,10 +47,10 @@
                 <div class="sb-section mode-section">
                     <h6 class="mode-title">Modelo de ruído usado no mapa</h6>
                     <div class="mode-buttons">
-                        <button id="modeBtnCnossos" class="mode-btn active" type="button"
+                        <button id="modeBtnCnossos" class="mode-btn active" type="button" aria-pressed="true"
                             onclick="setSimulationMode('cnossos')">Estudo CNOSSOS (projeto)
                         </button>
-                        <button id="modeBtnReal" class="mode-btn" type="button"
+                        <button id="modeBtnReal" class="mode-btn" type="button" aria-pressed="false"
                             onclick="setSimulationMode('real')">Cenário exploratório (+3 dB)
                         </button>
                     </div>
@@ -136,7 +150,7 @@
 
                 <div class="sb-section" style="flex:1; border-bottom:none;">
                     <h6 class="dark-title">Elemento selecionado</h6>
-                    <div id="infopanel">
+                    <div id="infopanel" aria-live="polite">
                         <p class="empty">A seleção de um ponto do mapa apresenta a distância e uma estimativa de ruído
                             nesse
                             local. É também possível selecionar um aerogerador ou um dos recetores oficiais do EIA
@@ -168,15 +182,15 @@
             </aside>
 
             <div id="mapWrap">
-                <div id="map"></div>
-                <div id="modeBadge" onclick="openSidebarAtMode()" title="Toca para mudar o modelo de ruído">
+                <div id="map" role="region" aria-label="Mapa interativo: Parque Eólico do Paiva"></div>
+                <button type="button" id="modeBadge" onclick="openSidebarAtMode()" title="Toca para mudar o modelo de ruído">
                     <span class="sw" id="modeBadgeDot"></span>
                     <span id="modeBadgeLabel">Modelo: Estudo CNOSSOS (projeto)</span>
-                </div>
-                <div id="basemapToggle" onclick="toggleBasemap()">
+                </button>
+                <button type="button" id="basemapToggle" onclick="toggleBasemap()">
                     <span class="sw" id="basemapDot"></span>
                     <span id="basemapLabel">Ver mapa base</span>
-                </div>
+                </button>
                 <div id="dbLegend">
                     <div class="lg-title">Propagação sonora estimada</div>
                     <div id="lgRows"></div>
