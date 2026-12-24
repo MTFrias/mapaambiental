@@ -117,7 +117,7 @@ nuclei.forEach(nucleus => {
       nucleus.note,
       `${SRC_RNT}, secção 3.2.1 (p. 11). ${SRC_GIS}`));
   envelopePolygons.push(addPolygon(`modulos-${nucleus.slug}`, 'modulos',
-    { color: '#2F5233', weight: 1, fillColor: '#2F5233', fillOpacity: .45 },
+    { color: '#33566e', weight: 1, fillColor: '#33566e', fillOpacity: .38 },
     `<b>Blocos de módulos — ${nucleus.name}</b><br>Envelope derivado das mesas oficiais`,
     panelHtml('Geometria derivada pelo site', `Blocos de módulos — ${nucleus.name}`,
       `<div class="fact"><span class="k">Potência do núcleo</span><span class="v">${nucleus.power}</span></div>
@@ -329,8 +329,27 @@ function updateMesas() {
     .map(m => m.corners);
   layers.mesas.clearLayers();
   mesasLayer = L.polygon(rings, {
-    color: '#1E3A24', weight: .6, fillColor: '#2F5233', fillOpacity: .75
+    color: '#0f2436', weight: .6, fillColor: '#1d3a52', fillOpacity: .92
   });
+  /* Grelha de células ilustrativa sobre as mesas oficiais, só muito perto */
+  if (map.getZoom() >= 17) {
+    const cellSegs = [];
+    mesasData.filter(m => m.north >= bounds.getSouth() && m.south <= bounds.getNorth()
+              && m.east >= bounds.getWest() && m.west <= bounds.getEast())
+      .slice(0, 2500).forEach(m => {
+        const c = m.corners;
+        const d01 = Math.hypot(c[1][0]-c[0][0], c[1][1]-c[0][1]);
+        const d12 = Math.hypot(c[2][0]-c[1][0], c[2][1]-c[1][1]);
+        const [a, b2, d] = d01 >= d12 ? [c[0], c[1], c[3]] : [c[1], c[2], c[0]];
+        for (let i = 1; i < 14; i++) {
+          const t = i / 14;
+          cellSegs.push([[a[0]+(b2[0]-a[0])*t, a[1]+(b2[1]-a[1])*t],
+                         [d[0]+((d[0]+b2[0]-a[0])-d[0])*t, d[1]+((d[1]+b2[1]-a[1])-d[1])*t]]);
+        }
+      });
+    if (cellSegs.length) L.polyline(cellSegs,
+      { color: '#7fa3bd', weight: .6, opacity: .7 }).addTo(layers.mesas);
+  }
   mesasLayer.bindPopup(
     '<b>Mesas dos painéis</b><br>Geometria oficial do EIA, mesa a mesa',
     { maxWidth: 260 });
@@ -340,7 +359,7 @@ function updateMesas() {
      <div class="fact"><span class="k">Dimensão de cada mesa</span><span class="v">2,38 × 37,66 m no SIG oficial</span></div>
      <div class="fact"><span class="k">Área total das mesas</span><span class="v">225,33 ha (medição do site sobre o GeoPackage)</span></div>
      <div class="fact"><span class="k">Módulos</span><span class="v">702 520, de 685 Wp</span></div>`,
-    'Cada retângulo é uma mesa oficial do GeoPackage do EIA, sem simplificação. Com o mapa afastado, a mesma área aparece como blocos (envelope derivado, que inclui o espaçamento entre filas).',
+    'Cada retângulo azul-escuro é uma mesa oficial do GeoPackage do EIA, sem simplificação, desenhada com o aspeto de um painel fotovoltaico; a grelha fina de células ao aproximar muito é apenas ilustrativa. Com o mapa afastado, a mesma área aparece como blocos (envelope derivado, que inclui o espaçamento entre filas).',
     `${SRC_RNT}, secções 3.1 e 3.2.1 (pp. 7 e 11). ${SRC_GIS}`)));
   mesasLayer.addTo(layers.mesas);
   if (!map.hasLayer(layers.mesas)) layers.mesas.addTo(map);

@@ -236,3 +236,17 @@ pnDouroPoly.addTo(layers.areaProtegida);
 /* Enquadra o mapa com toda a área de estudo e os dois corredores visíveis */
 projectBounds = [...studyArea, ...corridorA, ...corridorB];
 map.fitBounds(L.latLngBounds(projectBounds), {padding:[20,20]});
+
+/* Filas ilustrativas de painéis dentro da área de estudo oficial.
+   Seguidor de um eixo (ficha técnica): filas norte-sul. Espaçamento
+   largo (≈32 m) porque a área de painéis é uma fração da área de
+   estudo; disposição exata não consta da geometria oficial. */
+const cereiroRows = addIllustrativeSolarRows(map, [studyArea], {
+  orientation: 'NS', spacingM: 32, widthM: 3, minZoom: 13,
+  popupHtml: '<b>Filas ilustrativas de painéis</b><br>Dentro da área de estudo oficial; disposição exata das mesas não consta da geometria oficial.',
+  onClick: () => setInfo('<span class="kicker">Ilustrativo, não oficial</span><h3>Filas de painéis — Cereiro</h3><div class="flag">Filas ilustrativas dentro da área de estudo oficial — a disposição exata das mesas não consta da geometria oficial. O espaçamento largo serve para não exagerar a ocupação face aos ≈532 ha de área de estudo.</div><p>Estrutura prevista: seguidor de um eixo, por isso as filas correm norte-sul. Aproxima o mapa para ver as filas.</p>')
+});
+function toggleSolarRows(visible){
+  cereiroRows.setEnabled(visible);
+  document.getElementById('ly-paineis').checked = visible;
+}

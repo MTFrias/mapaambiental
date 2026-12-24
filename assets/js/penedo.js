@@ -130,51 +130,19 @@ function focusAllPenedo(){
 }
 focusSolarArea();
 
-/* User-requested visual example, deliberately separate from official geometry. */
-layers.example = L.layerGroup();
-const exampleNotice = 'Exemplo visual — localização fictícia. Não representa a implantação do projeto, nem confirma aptidão ou autorização destes terrenos. Símbolos sem escala; quantidade e orientação apenas ilustrativas.';
-// Vector modules with cell divisions and a tilted rack; illustrative screen scale.
-const solarModules = Array.from({length: 12}, (_, index) => {
-  const x = (index % 6) * 10;
-  const y = Math.floor(index / 6) * 19;
-  const cells = Array.from({length: 12}, (_, cell) => {
-    const cx = x + 0.8 + (cell % 2) * 4.2;
-    const cy = y + 0.9 + Math.floor(cell / 2) * 2.65;
-    return `<rect x="${cx}" y="${cy}" width="3.9" height="2.4" rx=".22" fill="${cell % 3 === 0 ? '#183044' : '#112536'}"/>`;
-  }).join('');
-  return `<rect x="${x}" y="${y}" width="9.5" height="18" rx=".25" fill="#526673" stroke="#bac2c4" stroke-width=".45"/>${cells}<path d="M${x+1} ${y+1}h7.5" stroke="#d6e1e6" stroke-opacity=".45" stroke-width=".35"/>`;
-}).join('');
-const panelIcon = L.divIcon({
-  className: 'solar-example-icon', iconSize: [76, 54], iconAnchor: [38, 27],
-  html: `<svg viewBox="0 0 90 64" width="76" height="54" aria-hidden="true">
-    <path d="M14 29L73 22L88 49L28 57Z" fill="#101c16" opacity=".12"/>
-    <path d="M18 31L73 24L84 46L29 53Z" fill="#0b1712" opacity=".2"/>
-    <g stroke="#646c69" stroke-width="1.8"><path d="M19 28v15m23-18v15m22-18v15M26 42l-7 1m30-4l-7 1m29-4l-7 1"/></g>
-    <g transform="matrix(1,-.12,.36,.68,8,13)">
-      <path d="M0 18H60M0 37H60" stroke="#d0d5d2" stroke-width="2.5"/>
-      ${solarModules}
-      <path d="M0 0H59.5L73 37H54Z" fill="#b0c7d5" opacity=".06"/>
-      <path d="M0 37H59.5" stroke="#687b86" stroke-width="1.4"/>
-    </g>
-    <rect x="35" y="53" width="20" height="9" rx="2" fill="#ffe4a0" stroke="#927234" stroke-width=".5"/>
-    <text x="45" y="60" text-anchor="middle" font-size="6.5" font-family="sans-serif" font-weight="600" fill="#493a1e">EX.</text>
-  </svg>`
+/* Filas ilustrativas de painéis dentro da área de estudo oficial.
+   Seguidores de um eixo (ficha técnica da PDA): filas norte-sul.
+   A área de painéis e inversores é ≈64 ha dentro de ≈632 ha de estudo,
+   por isso o espaçamento ilustrativo é largo (≈30 m) para a cobertura
+   desenhada não exagerar a ocupação; a disposição exata não consta da
+   geometria oficial. */
+const penedoAreaRing = geometryByLayer.area.geometry.coordinates[0].map(c => [c[1], c[0]]);
+const penedoRows = addIllustrativeSolarRows(map, [penedoAreaRing], {
+  orientation: 'NS', spacingM: 30, widthM: 3, minZoom: 13,
+  popupHtml: '<b>Filas ilustrativas de painéis</b><br>Dentro da área de estudo oficial; disposição exata das mesas não consta da geometria oficial.',
+  onClick: () => setInfo(`<span class="kicker">Ilustrativo, não oficial</span><h3>Filas de painéis — Penedo</h3><div class="flag">Filas ilustrativas dentro da área de estudo oficial — a disposição exata das mesas não consta da geometria oficial. A PDA prevê ≈64 ha de painéis e inversores dentro de ≈632 ha de área de estudo, sem indicar a sua localização; o espaçamento largo das filas serve para não exagerar a ocupação.</div><p>Estrutura prevista: seguidor de um eixo, por isso as filas correm norte-sul. Aproxima o mapa para ver as filas.</p>`)
 });
-PENEDO_EXAMPLE_POINTS.forEach((point, index) => {
-  const title = `Conjunto ilustrativo ${index + 1} — não oficial`;
-  const marker = L.marker(point, {icon: panelIcon, title, alt: title, keyboard: true});
-  marker.bindPopup(`<strong>${title}</strong><p>${exampleNotice}</p>`, {maxWidth: 280});
-  marker.on('click', () => setInfo(`<span class="kicker">Exemplo visual, não oficial</span><h3>${title}</h3><div class="flag">${exampleNotice}</div><p>Este desenho serve apenas para visualizar painéis no mapa, como os símbolos dos aerogeradores. Não corresponde ao número de módulos, às dimensões nem às posições previstas para Penedo.</p>`));
-  marker.addTo(layers.example);
-});
-function toggleSolarExample(visible){
-  toggleLayer('example', visible);
-  document.getElementById('ly-example').checked = visible;
-  document.getElementById('solarExampleNotice').hidden = !visible;
-  if (visible) {
-    map.fitBounds(L.latLngBounds(PENEDO_EXAMPLE_POINTS), {padding:[80,80], maxZoom:17});
-    setInfo(`<span class="kicker">Exemplo visual, não oficial</span><h3>Como podem aparecer painéis no mapa</h3><div class="flag">${exampleNotice}</div><p>Seleciona um dos 12 símbolos para explorar. Cada símbolo é um desenho genérico de um conjunto de painéis, não um módulo do projeto.</p>`);
-  } else {
-    focusSolarArea();
-  }
+function toggleSolarRows(visible){
+  penedoRows.setEnabled(visible);
+  document.getElementById('ly-paineis').checked = visible;
 }
